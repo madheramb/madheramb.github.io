@@ -1,0 +1,421 @@
+<!doctype html>
+<html lang="en" data-dark>
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-yw0C5SJBR4NyEAsAhri6Kk0gQnTLzdyRc4I3pGwu7Ec=' 'sha256-IU6RvOgAbwtsZsw91Y7FGj+M8hQXiIKuLOP1IZvs9PU=' 'sha256-diGrbtKxWe+NUF8hMjZNdrXxeZ+DKWfZV7rxzcRCe24='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self' https://api.open-meteo.com; object-src 'none'; frame-src 'none'; base-uri 'self'; form-action 'self'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<script src="consent.js?v=7"></script>
+<script src="tools.js?v=d238ca12"></script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cyberstruct case study — Heramb Pradip Pawar</title>
+<meta name="description" content="Cyberstruct: a construction project management web app that brings plans, schedules, documents, budgets and team communication into one place. A UX case study.">
+<link rel="canonical" href="https://madheramb.com/cyber.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Heramb Pradip Pawar">
+<meta property="og:url" content="https://madheramb.com/cyber.html">
+<meta property="og:title" content="Cyberstruct — a UX case study by Heramb Pradip Pawar">
+<meta property="og:description" content="Construction project management in one place: tasks, documents, budgets, equipment and safety.">
+<meta property="og:image" content="https://madheramb.com/assets/og-cyber.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Cyberstruct: the construction project management web app, from Heramb Pradip Pawar’s UX case study">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#2c2c2c">
+<link rel="icon" href="assets/logo.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<script>
+  // English unless the visitor picked French (the EN / FR button, or a link ending in ?lang=fr).
+  (function () {
+    var h = document.documentElement, q = (/[?&]lang=(en|fr)\b/.exec(location.search) || [])[1], l = q;
+    try { if (q) localStorage.setItem('hp-lang', q); else l = localStorage.getItem('hp-lang'); } catch (e) {}
+    if (l !== 'fr') return;
+    h.lang = 'fr-CA'; h.classList.add('fr-wait');                       // hidden for a blink, so English never flashes first
+    setTimeout(function () { h.classList.remove('fr-wait'); }, 4000);   // never leave the page hidden
+  })();
+</script>
+<link href="assets/fonts/fonts-cyber.css" rel="stylesheet">
+<link rel="stylesheet" href="scrollbar.css?v=1f8aa0d9">
+<link rel="stylesheet" href="case.css?v=cd2a064e">
+<link rel="stylesheet" href="cyber.css?v=6701560a">
+<link rel="stylesheet" href="cursor.css?v=1">
+<link rel="stylesheet" href="mini.css?v=30">
+<link rel="stylesheet" href="cyber-dark.css?v=4a69d01d" media="screen">
+</head>
+<body class="cy">
+<a class="skip" href="#gate">Skip to the case study</a>
+
+<!-- Figma toolbar -->
+<header class="fg-top">
+  <div class="fg-left">
+    <a class="fg-logo" href="index.html" aria-label="Back to the portfolio"><img src="assets/logo.svg" width="28" height="28" alt=""></a>
+    <div class="fg-tools" aria-hidden="true">
+      <span class="on"><svg viewBox="0 0 24 24"><path d="M6 3l13 7.5-5.6 1.6L11 18z"/></svg></span>
+      <span><svg viewBox="0 0 24 24"><path d="M8 3v18M16 3v18M3 8h18M3 16h18"/></svg></span>
+      <span><svg viewBox="0 0 24 24"><path d="M5 5h14M12 5v14"/></svg></span>
+    </div>
+  </div>
+  <p class="fg-file"><span class="dim">Drafts</span><span class="sep">/</span><span class="dim">madheramb.com</span><span class="sep">/</span><b>Cyberstruct</b></p>
+  <div class="fg-right">
+    <span class="fg-read" aria-hidden="true"><i></i><b>0%</b></span>
+    <a class="fg-ghost" href="https://www.behance.net/gallery/175002565/Cyberstruct" target="_blank" rel="noopener">Behance ↗</a>
+    <button type="button" class="fg-theme" aria-pressed="false" aria-label="Switch to dark mode"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="mo" d="M20 14.5A8.5 8.5 0 0 1 9.5 4 8.5 8.5 0 1 0 20 14.5z"/><g class="su"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.6M12 18.9v2.6M2.5 12h2.6M18.9 12h2.6M5.3 5.3l1.8 1.8M16.9 16.9l1.8 1.8M5.3 18.7l1.8-1.8M16.9 7.1l1.8-1.8"/></g></svg></button>
+    <button class="lang-btn" type="button" lang="fr" aria-label="Voir cette page en français">FR</button>
+    <a class="fg-present" href="index.html#portfolio"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M3 1.5v9l7.5-4.5z"/></svg>Back to portfolio</a>
+  </div>
+</header>
+
+<div class="cs-app">
+  <nav class="cs-layers" aria-label="Case study sections">
+    <p class="fg-h">Pages</p>
+    <ul class="fg-pages">
+      <li><a href="index.html">Portfolio</a></li>
+      <li><a href="moodboard.html">Moodboard</a></li>
+      <li><a href="paws.html">PAWS</a></li>
+      <li><a href="elderly.html">Elderly Watch</a></li>
+      <li><a href="hive.html">HiveBuilds</a></li>
+      <li class="on"><span>Cyberstruct</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg></li>
+    </ul>
+    <p class="fg-h">Schedule</p>
+    <ol class="cs-tree"></ol>
+  </nav>
+
+  <main class="cs-canvas">
+
+    <!-- 0 · Site gate: the cover, and a visitor pass -->
+    <section class="fr" id="gate" data-short="Gate" data-name="Site gate · Cover" data-phase="Start">
+      <p class="fr-label">Sheet A-00 · Site gate · Cover</p>
+      <div class="fr-body cy-gate">
+        <div class="gt-t">
+          <p class="cy-k">UX case study · Web app · Construction</p>
+          <h1 class="cy-h1"><img class="cy-logo" src="assets/cyber/logo.webp" width="900" height="254" alt="Cyberstruct" fetchpriority="high"><span class="sr-only">: a UX case study</span></h1>
+          <p class="gt-s">A construction project management web app that keeps plans, schedules, documents, budgets and the whole team’s updates in one place, from the site office to the site itself.</p>
+          <dl class="gt-meta">
+            <div><dt>My role</dt><dd>UX research, personas, competitor analysis, design system, UI design</dd></div>
+            <div><dt>Tool</dt><dd>Figma</dd></div>
+            <div><dt>For</dt><dd>Project managers, site supervisors, contractors and consultants</dd></div>
+          </dl>
+          <p class="gt-a"><a class="cy-btn" href="#problem">Enter the site ↓</a><span class="gt-r" data-read>⏱ — min read</span></p>
+          <p class="gt-note">The rest of this page starts as a blueprint. Each sheet gets built as you reach it.</p>
+        </div>
+        <div class="pass-wrap">
+          <i class="pass-clip" aria-hidden="true"></i>
+          <div class="pass" aria-labelledby="pass-h">
+            <p class="pass-top"><span><img class="pass-mk" src="assets/cyber/mark-w.webp" width="160" height="188" alt="">Cyberstruct site</span><b id="pass-h">Visitor pass</b></p>
+            <p class="pass-name"><span class="pass-n">Guest</span><small>Visitor</small></p>
+            <dl class="pass-d"><div><dt>Date</dt><dd class="pass-date">Today</dd></div><div><dt>Site</dt><dd>Case study</dd></div><div><dt>Escort</dt><dd>Little H</dd></div></dl>
+            <form class="pass-form" autocomplete="off"><label for="pass-in">Your name on the pass</label><span><input id="pass-in" name="n" maxlength="16" placeholder="First name" spellcheck="false"><button type="submit">Print</button></span></form>
+            <fieldset class="pass-check"><legend>Safety check</legend>
+              <label><input type="checkbox"> Hard hat</label>
+              <label><input type="checkbox"> Hi-vis vest</label>
+              <label><input type="checkbox"> Curiosity</label>
+            </fieldset>
+            <p class="pass-stamp" aria-live="polite"></p>
+          </div>
+          <small class="pass-priv">Your name stays in your browser. Nothing is sent anywhere.</small>
+        </div>
+        <!-- the crane lowers the real dashboard into place; then drag its hook to compare the blueprint and the built screen -->
+        <div class="crane" style="--p:100">
+          <svg class="cr-s" viewBox="0 0 1000 150" preserveAspectRatio="none" aria-hidden="true">
+            <g class="cr-mast"><path d="M46 150V20M74 150V20"/><path d="M46 150l28-26M74 124l-28-26M46 98l28-26M74 72l-28-26M46 46l28-26"/></g>
+            <path class="cr-jib" d="M10 20H990M10 34H990"/>
+            <path class="cr-lat" d="M60 34l24-14 24 14 24-14 24 14 24-14 24 14 24-14 24 14 24-14 24 14 24-14 24 14 24-14 24 14 24-14 24 14 24-14 24 14 24-14 24 14 24-14 24 14 24-14 24 14 24-14 24 14 24-14 24 14 24-14 24 14 24-14 24 14 24-14 24 14 24-14 24 14 24-14 24 14 24-14 24 14"/>
+            <path class="cr-top" d="M60 20L60 0M60 0L10 20M60 0L240 20"/>
+            <rect class="cr-cab" x="78" y="36" width="30" height="22" rx="3"/>
+          </svg>
+          <div class="cr-trolley" aria-hidden="true"><i class="cr-line"></i><i class="cr-hook"></i></div>
+          <figure class="dash">
+            <div class="dash-i">
+              <img class="dash-b" src="assets/cyber/dashboard.webp" width="1400" height="791" alt="The finished Cyberstruct dashboard: budget, projects, time spent, meetings, project summary, deliveries chart, today’s tasks and insights." fetchpriority="high" decoding="async">
+              <img class="dash-p" src="assets/cyber/dashboard.webp" width="1400" height="791" alt="" aria-hidden="true" decoding="async">
+              <i class="dash-div" aria-hidden="true"></i>
+              <span class="dash-t l" aria-hidden="true">Blueprint</span><span class="dash-t r" aria-hidden="true">Built</span>
+              <input class="dash-r" type="range" min="0" max="100" value="100" aria-label="Compare the blueprint and the built dashboard">
+            </div>
+            <figcaption class="dash-c">Drag the hook to compare the blueprint with the built dashboard.</figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- 1 · Problem: the site office mess, filed into Cyberstruct -->
+    <section class="fr" id="problem" data-short="Office" data-name="Site office · Problem" data-phase="Discover">
+      <p class="fr-label">Sheet A-01 · Site office · Problem statement</p>
+      <div class="fr-body">
+        <div class="head"><p class="cy-k">The problem</p><h2>Construction runs on scattered paper</h2>
+          <p class="lede">Communication is slow, data is split across tools, and nobody sees progress in real time. Manual processes and outdated tools turn into delays, cost overruns and lost productivity. Here’s the site office notice board. Move each piece into Cyberstruct and watch the chaos drop.</p></div>
+        <div class="desk" data-left="6">
+          <div class="chaos" aria-hidden="true"><span>Site chaos</span><i class="chaos-bar"><i></i></i><b class="chaos-n">100%</b></div>
+          <div class="desk-row">
+            <div class="cork">
+              <p class="cork-h">Site office · notice board</p>
+              <ul class="mess" aria-label="Loose paperwork">
+            <li><button type="button" class="paper p-phone" data-to="msg" style="--r:-6deg"><small>Phone note</small><b>“Who’s on site tomorrow?”</b><em>Slow communication</em></button></li>
+            <li><button type="button" class="paper p-mail" data-to="doc" style="--r:4deg"><small>Email</small><b>RE: RE: drawings_v7_FINAL</b><em>Data split across tools</em></button></li>
+            <li><button type="button" class="paper p-sticky" data-to="task" style="--r:-3deg"><small>Sticky note</small><b>Pour the foundation… by when??</b><em>Manual processes</em></button></li>
+            <li><button type="button" class="paper p-board" data-to="rep" style="--r:5deg"><small>Whiteboard</small><b>Status: ???</b><em>No real-time visibility</em></button></li>
+            <li><button type="button" class="paper p-bill" data-to="rep" style="--r:-4deg"><small>Invoice</small><b>Over budget again?</b><em>Cost overruns</em></button></li>
+            <li><button type="button" class="paper p-xls" data-to="task" style="--r:3deg"><small>Printout</small><b>schedule_old.xls</b><em>Outdated tools</em></button></li>
+          </ul>
+            </div>
+            <div class="cyapp">
+              <p class="ca-bar" aria-hidden="true"><i></i><i></i><i></i><span>cyberstruct.com</span></p>
+              <div class="ca-in">
+                <div class="ca-side"><img class="ca-logo" src="assets/cyber/mark-w.webp" width="160" height="188" alt=""><div class="bins" aria-label="Cyberstruct folders">
+            <button type="button" class="bin" data-bin="task"><span class="bin-i" aria-hidden="true">☑</span><b>Tasks</b><small>Task management</small><i class="bin-c">0</i></button>
+            <button type="button" class="bin" data-bin="doc"><span class="bin-i" aria-hidden="true">🗂</span><b>Documents</b><small>Document management</small><i class="bin-c">0</i></button>
+            <button type="button" class="bin" data-bin="msg"><span class="bin-i" aria-hidden="true">💬</span><b>Messages</b><small>Communication tools</small><i class="bin-c">0</i></button>
+            <button type="button" class="bin" data-bin="rep"><span class="bin-i" aria-hidden="true">📈</span><b>Reports</b><small>Reporting and analytics</small><i class="bin-c">0</i></button>
+          </div></div>
+                <div class="ca-main"><p class="ca-h">Recently synced</p><ul class="ca-list" aria-live="polite"><li class="ca-empty">Nothing synced yet. Drop a paper on a folder.</li></ul></div>
+              </div>
+            </div>
+          </div>
+          <p class="desk-say" aria-live="polite"><b>6 loose papers</b> Drag one onto a folder in the app, or tap it and then tap the folder.</p>
+          <button type="button" class="desk-skip">Just file them all</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2 · Scope and risks: objectives as the scope of work, business challenges as the risk register -->
+    <section class="fr" id="scope" data-short="Scope" data-name="Scope &amp; risks · Goals" data-phase="Discover">
+      <p class="fr-label">Sheet A-02 · Scope of work · Objectives and business challenges</p>
+      <div class="fr-body">
+        <div class="head"><p class="cy-k">Objectives and challenges</p><h2>Seven storeys of goals</h2>
+          <p class="lede">The product goals go up floor by floor, from better communication at the bottom to project success at the top. The business risks are posted on the fence.</p></div>
+        <div class="scope">
+          <div class="tower">
+            <p class="tw-top" aria-hidden="true"><i></i>Topping out</p>
+            <ol class="storeys" reversed><li style="--i:0"><span class="st-n" aria-hidden="true">L1</span><b>Improve communication</b><span class="st-d">Everyone on the project shares information and solves problems together.</span></li><li style="--i:1"><span class="st-n" aria-hidden="true">L2</span><b>Streamline project management</b><span class="st-d">Assign tasks, track progress and allocate resources simply.</span></li><li style="--i:2"><span class="st-n" aria-hidden="true">L3</span><b>Centralize data</b><span class="st-d">One place for project data, documents and messages, in real time.</span></li><li style="--i:3"><span class="st-n" aria-hidden="true">L4</span><b>Enhance productivity</b><span class="st-d">Automate manual tasks and cut paperwork to avoid delays.</span></li><li style="--i:4"><span class="st-n" aria-hidden="true">L5</span><b>Optimize resources</b><span class="st-d">Manage labour, equipment and materials to minimize waste.</span></li><li style="--i:5"><span class="st-n" aria-hidden="true">L6</span><b>Ensure compliance</b><span class="st-d">Support safety standards, regulations and quality control.</span></li><li style="--i:6"><span class="st-n" aria-hidden="true">L7</span><b>Drive project success</b><span class="st-d">Deliver on time, on budget and to a high standard.</span></li></ol>
+            <p class="tw-ground"><span>Foundation</span> The problem: scattered paper</p>
+          </div>
+          <div class="fence">
+            <p class="fence-h">Risk register · posted on site</p>
+            <ul class="signs"><li><span class="sign" aria-hidden="true"><i>!</i></span><b>Market penetration</b><span>Win a foothold among established construction tech.</span></li><li><span class="sign" aria-hidden="true"><i>!</i></span><b>User adoption</b><span>Bring along crews who resist new technology.</span></li><li><span class="sign" aria-hidden="true"><i>!</i></span><b>Regulatory compliance</b><span>Meet data privacy, security and industry rules in every region.</span></li><li><span class="sign" aria-hidden="true"><i>!</i></span><b>Scalability</b><span>Grow with more users, data and features without slowing down.</span></li></ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3 · The crew: product users and their needs -->
+    <section class="fr" id="crew" data-short="Crew" data-name="The crew · Users &amp; needs" data-phase="Define">
+      <p class="fr-label">Sheet A-03 · The crew · Product users and user needs</p>
+      <div class="fr-body">
+        <div class="head"><p class="cy-k">Users and needs</p><h2>Four hats on the rack</h2>
+          <p class="lede">Cyberstruct is for everyone who keeps a construction project moving, from the office to the scaffolding. Their needs are filed below as work orders.</p></div>
+        <ul class="rack"><li class="pm"><span class="peg" aria-hidden="true"></span><svg viewBox="0 0 64 40" aria-hidden="true"><path class="hd" d="M8 32C8 12 20 4 32 4s24 8 24 28Z"/><path class="rb" d="M32 4v28M22 7l3 25M42 7l-3 25"/><path class="br" d="M2 33h60"/></svg><b>Project managers</b><span>Oversee projects, resources, timelines and budgets.</span></li><li class="ct"><span class="peg" aria-hidden="true"></span><svg viewBox="0 0 64 40" aria-hidden="true"><path class="hd" d="M8 32C8 12 20 4 32 4s24 8 24 28Z"/><path class="rb" d="M32 4v28M22 7l3 25M42 7l-3 25"/><path class="br" d="M2 33h60"/></svg><b>Contractors and subcontractors</b><span>Electrical, plumbing, HVAC, carpentry and more.</span></li><li class="ss"><span class="peg" aria-hidden="true"></span><svg viewBox="0 0 64 40" aria-hidden="true"><path class="hd" d="M8 32C8 12 20 4 32 4s24 8 24 28Z"/><path class="rb" d="M32 4v28M22 7l3 25M42 7l-3 25"/><path class="br" d="M2 33h60"/></svg><b>Site supervisors</b><span>Run the site: safety, subcontractors and progress.</span></li><li class="cc"><span class="peg" aria-hidden="true"></span><svg viewBox="0 0 64 40" aria-hidden="true"><path class="hd" d="M8 32C8 12 20 4 32 4s24 8 24 28Z"/><path class="rb" d="M32 4v28M22 7l3 25M42 7l-3 25"/><path class="br" d="M2 33h60"/></svg><b>Consultants</b><span>Advise on cost estimates, scheduling and quality.</span></li></ul>
+        <h3 class="sub">The work orders</h3>
+        <ol class="wos"><li><p class="wo-t"><small>Work order</small><b>WO-01</b></p><p class="wo-b"><b>Real-time data</b><span>Up-to-date schedules, budgets and documents.</span></p><span class="wo-st">User need</span></li><li><p class="wo-t"><small>Work order</small><b>WO-02</b></p><p class="wo-b"><b>One home for files</b><span>A secure place to store and share documents and drawings.</span></p><span class="wo-st">User need</span></li><li><p class="wo-t"><small>Work order</small><b>WO-03</b></p><p class="wo-b"><b>Easy to learn</b><span>An interface that needs almost no training.</span></p><span class="wo-st">User need</span></li><li><p class="wo-t"><small>Work order</small><b>WO-04</b></p><p class="wo-b"><b>Strong task management</b><span>Assign tasks, set priorities and track deadlines.</span></p><span class="wo-st">User need</span></li><li><p class="wo-t"><small>Work order</small><b>WO-05</b></p><p class="wo-b"><b>Simpler project management</b><span>Tasks, progress and resources in one place.</span></p><span class="wo-st">User need</span></li></ol>
+      </div>
+    </section>
+
+    <!-- 4 · Personas: site badges on lanyards that flip over -->
+    <section class="fr" id="people" data-short="Badges" data-name="Site badges · Personas" data-phase="Define">
+      <p class="fr-label">Sheet A-04 · Site badges · User personas</p>
+      <div class="fr-body">
+        <div class="head"><p class="cy-k">User personas</p><h2>Meet John and Sarah</h2>
+          <p class="lede">One runs the site, the other runs the projects. Flip a badge to see what gets in their way, and how Cyberstruct helps.</p></div>
+        <div class="badges">
+          <div class="idb">
+            <i class="lan" aria-hidden="true"></i>
+            <div class="bd-in">
+              <div class="bd-f">
+                <p class="bd-co">Cyberstruct · Crew</p>
+                <span class="bd-ph" aria-hidden="true">JR</span>
+                <h3>John Ramirez</h3><p class="bd-role">Construction site supervisor</p>
+                <p class="bd-bio">Years of hands-on experience on site. Works closely with subcontractors and makes sure every project follows the plans. Values efficiency, safety and clear communication.</p>
+                <ul class="bd-goal"><li>Coordinate subcontractors</li><li>Track progress against the timeline</li><li>Keep the site safe and compliant</li></ul>
+              </div>
+              <div class="bd-b" hidden>
+                <h4>What gets in the way</h4>
+                <ul><li>Juggling subcontractors’ schedules</li><li>Keeping to timelines and avoiding delays</li><li>Out-of-date documents on site</li></ul>
+                <h4>How Cyberstruct helps</h4>
+                <ul class="ok"><li>Messaging and updates with subcontractors and managers</li><li>Real-time progress against the timeline</li><li>Documents and drawings on site</li><li>Safety checklists and reminders</li></ul>
+              </div>
+              <button type="button" class="bd-flip" aria-expanded="false">Flip the badge ↻</button>
+            </div>
+          </div>
+          <div class="idb b2">
+            <i class="lan" aria-hidden="true"></i>
+            <div class="bd-in">
+              <div class="bd-f">
+                <p class="bd-co">Cyberstruct · Office</p>
+                <span class="bd-ph" aria-hidden="true">ST</span>
+                <h3>Sarah Thompson</h3><p class="bd-role">Construction project manager</p>
+                <p class="bd-bio">An experienced project manager at a medium-sized firm, running several projects at once on time and on budget. Tech-savvy, and sure technology can make her job easier.</p>
+                <ul class="bd-goal"><li>Streamline communication</li><li>Manage tasks, timelines and resources</li><li>Reports for better decisions</li></ul>
+              </div>
+              <div class="bd-b" hidden>
+                <h4>What gets in the way</h4>
+                <ul><li>Several projects at the same time</li><li>Keeping track of changes and updates</li><li>Getting key information on the go</li></ul>
+                <h4>How Cyberstruct helps</h4>
+                <ul class="ok"><li>One platform for communication</li><li>Task management, progress tracking and resources</li><li>Real-time visibility and performance metrics</li><li>Reports and analytics for decisions</li></ul>
+              </div>
+              <button type="button" class="bd-flip" aria-expanded="false">Flip the badge ↻</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5 · Competitors: the tender board -->
+    <section class="fr" id="bids" data-short="Bids" data-name="Tender board · Competitors" data-phase="Define">
+      <p class="fr-label">Sheet A-05 · Tender board · Competitor analysis</p>
+      <div class="fr-body">
+        <div class="head"><p class="cy-k">Competitor analysis</p><h2>Three bids on the table</h2>
+          <p class="lede">Three established apps already compete for the job. Open each sealed bid to see what it does well, and where it leaves room.</p></div>
+        <div class="tender">
+          <div class="bid"><button type="button" class="bid-env" aria-expanded="false"><span class="bid-seal" aria-hidden="true">F</span><b>Fieldwire</b><small>Sealed bid · open</small></button>
+            <div class="bid-in" hidden><p class="bid-s"><b>Strong at</b> Task management, scheduling and collaboration in the field.</p><p class="bid-g"><b>Leaves room</b> Fewer integrations and advanced analytics.</p></div></div>
+          <div class="bid"><button type="button" class="bid-env" aria-expanded="false"><span class="bid-seal" aria-hidden="true">P</span><b>Procore</b><small>Sealed bid · open</small></button>
+            <div class="bid-in" hidden><p class="bid-s"><b>Strong at</b> Collaboration and communication, project tracking, budgeting, document control and an integrations marketplace.</p><p class="bid-g"><b>The one to beat</b> A friendly interface and a huge feature set.</p></div></div>
+          <div class="bid"><button type="button" class="bid-env" aria-expanded="false"><span class="bid-seal" aria-hidden="true">P</span><b>PlanGrid</b><small>Sealed bid · open</small></button>
+            <div class="bid-in" hidden><p class="bid-s"><b>Strong at</b> Documents: open, mark up and share blueprints and drawings anywhere.</p><p class="bid-g"><b>Leaves room</b> Less for scheduling, task management and reporting.</p></div></div>
+          <div class="bid ours"><div class="bid-env open"><span class="bid-seal" aria-hidden="true">C</span><b>Cyberstruct</b><small>Our bid</small></div>
+            <div class="bid-in"><p class="bid-s"><b>The plan</b> Tasks, documents, messages, resources and reports together in one place, so nobody has to switch tools to see where a project stands.</p></div></div>
+        </div>
+        <p class="dy-note">Simplified from my competitor research for this project. These products may have changed since.</p>
+      </div>
+    </section>
+
+    <!-- 6 · Screens: the built floor, pinned -->
+    <section class="fr" id="screens" data-short="Site walk" data-name="Walkthrough · Screens" data-phase="Design">
+      <p class="fr-label">Sheet A-06 · Site walk · Final screens</p>
+      <div class="fr-body">
+        <div class="head"><p class="cy-k">The solution</p><h2>The site walk</h2>
+          <p class="lede">Eight features, shown across six of the seventeen screens. Point at a note to find it on the screen.</p>
+          <ul class="feats" aria-label="Features"><li>Project dashboard</li><li>Task management</li><li>Communication tools</li><li>Document management</li><li>Resource management</li><li>Reporting and analytics</li><li>Notifications</li><li>Deadline reminders</li></ul></div>
+
+        <figure class="scr scr-big">
+          <figcaption class="scr-h">Dashboard</figcaption>
+          <div class="scr-i"><img src="assets/cyber/dashboard.webp" width="1400" height="791" alt="Cyberstruct dashboard: total budget, projects and time spent, today’s meetings, a project summary table, a project deliveries chart, today’s tasks and industry insights." loading="lazy" decoding="async"><span class="pin" style="--x:20.6%;--y:9%" data-n="1">1</span><span class="pin" style="--x:61.6%;--y:9%" data-n="2">2</span><span class="pin" style="--x:20.6%;--y:28.6%" data-n="3">3</span><span class="pin" style="--x:61.6%;--y:28.6%" data-n="4">4</span><span class="pin" style="--x:20.6%;--y:66.6%" data-n="5">5</span></div>
+          <ol class="scr-n">
+            <li data-n="1"><b>The project in three numbers</b><span>Total budget, projects and hours spent, with the change since last month.</span><em>Answers · Real-time data</em></li>
+            <li data-n="2"><b>Today’s meetings</b><span>Timeline and change-order reviews, with the team that’s in them.</span><em>Answers · Communication</em></li>
+            <li data-n="3"><b>Every project’s status</b><span>Manager, due date, status and progress for each project.</span><em>Answers · Simpler project management</em></li>
+            <li data-n="4"><b>Deliveries against target</b><span>Projects achieved versus planned, month by month.</span><em>Answers · Reporting and analytics</em></li>
+            <li data-n="5"><b>Today’s tasks</b><span>Filtered by important, notes and links, with each task’s approval.</span><em>Answers · Task management</em></li>
+          </ol>
+        </figure>
+
+        <div class="tour">
+          <p class="tour-h">Next stops on the site walk</p>
+          <div class="route" role="tablist" aria-label="Site walk stops"><button type="button" role="tab" id="tb-projects" aria-controls="st-projects" aria-selected="true" tabindex="0"><i>1</i><span>Projects</span></button><button type="button" role="tab" id="tb-tasks" aria-controls="st-tasks" aria-selected="false" tabindex="-1"><i>2</i><span>Tasks</span></button><button type="button" role="tab" id="tb-budget" aria-controls="st-budget" aria-selected="false" tabindex="-1"><i>3</i><span>Budget</span></button><button type="button" role="tab" id="tb-equipment" aria-controls="st-equipment" aria-selected="false" tabindex="-1"><i>4</i><span>Equipment rental</span></button><button type="button" role="tab" id="tb-safety" aria-controls="st-safety" aria-selected="false" tabindex="-1"><i>5</i><span>Safety training</span></button></div>
+          <figure class="scr stop" id="st-projects" role="tabpanel" aria-labelledby="tb-projects">
+            <figcaption class="scr-h">Projects</figcaption>
+            <div class="scr-i"><img src="assets/cyber/project.webp" width="1400" height="791" alt="Cyberstruct projects: a card per project with its description, location, team, completion or due date and team lead." loading="lazy" decoding="async"><span class="pin" style="--x:20.6%;--y:10%" data-n="1">1</span><span class="pin" style="--x:79%;--y:2.6%" data-n="2">2</span></div>
+            <ol class="scr-n"><li data-n="1"><b>One card per project</b><span>What it is, where it is, which team and who leads it.</span><em>Answers · One home for files</em></li><li data-n="2"><b>Start a new one</b><span>A new project is one button away.</span><em>Answers · Easy to learn</em></li></ol>
+          </figure><figure class="scr stop" id="st-tasks" role="tabpanel" aria-labelledby="tb-tasks" hidden>
+            <figcaption class="scr-h">Tasks</figcaption>
+            <div class="scr-i"><img src="assets/cyber/task.webp" width="1400" height="790" alt="Cyberstruct tasks: project cards with status, priority and tasks done, weekly pinned meetings and a calendar." loading="lazy" decoding="async"><span class="pin" style="--x:19.6%;--y:10%" data-n="1">1</span><span class="pin" style="--x:72.4%;--y:10%" data-n="2">2</span><span class="pin" style="--x:72.4%;--y:73%" data-n="3">3</span></div>
+            <ol class="scr-n"><li data-n="1"><b>Priority and progress</b><span>Status, priority and tasks done for each project.</span><em>Answers · Strong task management</em></li><li data-n="2"><b>Pinned meetings</b><span>The week’s meetings, ready to join.</span><em>Answers · Communication</em></li><li data-n="3"><b>Deadlines on a calendar</b><span>Dots mark the days with something due.</span><em>Answers · Deadline reminders</em></li></ol>
+          </figure><figure class="scr stop" id="st-budget" role="tabpanel" aria-labelledby="tb-budget" hidden>
+            <figcaption class="scr-h">Budget</figcaption>
+            <div class="scr-i"><img src="assets/cyber/budget.webp" width="1400" height="790" alt="Cyberstruct budget: each project’s total spent, a donut chart of materials, labour and management, and a spending chart marked on track or over budget." loading="lazy" decoding="async"><span class="pin" style="--x:20.6%;--y:11%" data-n="1">1</span><span class="pin" style="--x:59.6%;--y:28%" data-n="2">2</span></div>
+            <ol class="scr-n"><li data-n="1"><b>Where the money goes</b><span>Materials, labour and management for each project.</span><em>Answers · Real-time data</em></li><li data-n="2"><b>Over budget, in red</b><span>Projects that overspend stand out straight away.</span><em>Answers · Reporting and analytics</em></li></ol>
+          </figure><figure class="scr stop" id="st-equipment" role="tabpanel" aria-labelledby="tb-equipment" hidden>
+            <figcaption class="scr-h">Equipment rental</figcaption>
+            <div class="scr-i"><img src="assets/cyber/equipment.webp" width="1400" height="790" alt="Cyberstruct equipment rental: recommended machines with their specifications and a Rent now button, and equipment currently rented." loading="lazy" decoding="async"><span class="pin" style="--x:20.6%;--y:11%" data-n="1">1</span><span class="pin" style="--x:20.6%;--y:63%" data-n="2">2</span></div>
+            <ol class="scr-n"><li data-n="1"><b>Rent the right machine</b><span>Specs up front, and a Rent now button on each one.</span><em>Answers · Resource management</em></li><li data-n="2"><b>What’s already out</b><span>Rented equipment, its due date and rental period.</span><em>Answers · Resource management</em></li></ol>
+          </figure><figure class="scr stop" id="st-safety" role="tabpanel" aria-labelledby="tb-safety" hidden>
+            <figcaption class="scr-h">Safety training</figcaption>
+            <div class="scr-i"><img src="assets/cyber/safety.webp" width="1400" height="790" alt="Cyberstruct safety training: recommended courses, courses in progress and completed courses with their certificates." loading="lazy" decoding="async"><span class="pin" style="--x:20.6%;--y:11%" data-n="1">1</span><span class="pin" style="--x:20.6%;--y:71%" data-n="2">2</span></div>
+            <ol class="scr-n"><li data-n="1"><b>Training, recommended</b><span>Health and safety courses picked for the crew.</span><em>Answers · Compliance</em></li><li data-n="2"><b>Proof it’s done</b><span>Completed courses keep their certificates.</span><em>Answers · Compliance</em></li></ol>
+          </figure>
+        </div>
+        <p class="fit-a"><a class="cy-btn" href="https://www.behance.net/gallery/175002565/Cyberstruct" target="_blank" rel="noopener">See all 17 screens on Behance ↗</a></p>
+      </div>
+    </section>
+
+    <!-- 7 · Design system: the materials spec sheet -->
+    <section class="fr" id="system" data-short="Materials" data-name="Materials · Design system" data-phase="Design">
+      <p class="fr-label">Sheet A-07 · Materials schedule · Design system</p>
+      <div class="fr-body">
+        <div class="head"><p class="cy-k">Design system</p><h2>Signed for on delivery</h2>
+          <p class="lede">Every screen is built from the same materials: one typeface, one plum, 21 icons and a set of components. They arrive like any order on site, checked and signed for.</p></div>
+        <div class="docket">
+          <div class="dk-top"><p class="dk-t"><b>Delivery note</b><span>No. A-07</span></p><dl class="dk-d"><div><dt>Site</dt><dd>Cyberstruct UI</dd></div><div><dt>Deliver to</dt><dd>Every screen</dd></div><div><dt>Date</dt><dd class="pass-date">Today</dd></div></dl></div>
+          <table class="mat">
+            <thead><tr><th scope="col">Material</th><th scope="col">Spec</th><th scope="col">Status</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">Typeface</th><td><span class="ns">Nunito Sans</span> Regular, Semibold, Bold, ExtraBold</td><td><span class="chip ok">Approved</span></td></tr>
+              <tr><th scope="row">Type scale</th><td><span class="ts"><b style="font-size:calc(24px * var(--ts, 1))">H1 24</b><b style="font-size:calc(18px * var(--ts, 1))">H2 18</b><b style="font-size:calc(14px * var(--ts, 1))">H3 14</b><span style="font-size:calc(12px * var(--ts, 1))">Body 12</span></span></td><td><span class="chip ok">Approved</span></td></tr>
+              <tr><th scope="row">Colour</th><td><span class="sw" style="--c:#731148"></span> Plum <code>#731148</code>, with status colours</td><td><span class="chip ok">Approved</span></td></tr>
+              <tr><th scope="row">Icon set</th><td>21 icons, plum tiles, white line art</td><td><span class="chip ok">Delivered</span></td></tr>
+              <tr><th scope="row">Components</th><td>Cards, tables, charts, calendar, file list, team cards</td><td><span class="chip ok">Delivered</span></td></tr>
+              <tr><th scope="row">Status chips</th><td><span class="chips"><span class="chip ok">Approved</span><span class="chip rv">In review</span><span class="chip go">Ongoing</span><span class="chip dl">Delayed</span><span class="chip rk">At risk</span></span></td><td><span class="chip ok">Approved</span></td></tr>
+            </tbody>
+          </table>
+          <p class="dy-note">Type sizes as set in the design file. In hindsight, I’d set body text at 16 px; the next round would start there.</p>
+          <div class="dk-foot"><span class="dk-bar" aria-hidden="true"></span><p class="dk-sign"><small>Received in good order by</small><b class="dk-who">You</b></p><p class="dk-stamp" aria-hidden="true">Delivered</p></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 8 · Handover: a completion certificate the visitor signs off -->
+    <section class="fr" id="handover" data-short="Checkout" data-name="Exit gate · Thank you" data-phase="Handover">
+      <p class="fr-label">Sheet A-08 · Exit gate · Thank you</p>
+      <div class="fr-body cy-out">
+        <div class="head"><p class="cy-k">Checking out</p><h2>Thanks for visiting the site<span data-guest></span></h2>
+          <p class="lede">Every visit gets counted, like any delivery in Cyberstruct. Return the gear you signed out, then scan your pass and the gate prints what you used on site today.</p></div>
+        <div class="out">
+          <div class="exit">
+            <div class="scanner">
+              <div class="sc-mini" aria-hidden="true"><p><img src="assets/cyber/mark-w.webp" width="160" height="188" alt="">Visitor</p><b class="sc-n">Guest</b><span class="sc-bar"></span></div>
+              <div class="sc-body">
+                <p class="sc-scr" aria-hidden="true"><span class="sc-msg">Scan pass to exit</span></p>
+                <div class="sc-win" aria-hidden="true"><i class="sc-laser"></i></div>
+                <span class="sc-led" aria-hidden="true"></span>
+                <span class="sc-slot" aria-hidden="true"></span>
+              </div>
+            </div>
+            <button type="button" class="cy-btn sc-go">Scan my pass to check out</button>
+            <div class="receipt" aria-live="polite"></div>
+          </div>
+          <div class="gear">
+            <p class="gear-h"><b>Equipment return</b><span class="gear-c">0/3 returned</span></p>
+            <p class="gear-s">You signed these out at the gate. Tap each one to put it back on the rack.</p>
+            <ul class="gear-l"><li class="gi" data-g="hat"><button type="button" class="gi-b" aria-label="Return the hard hat"><span class="gi-shelf" aria-hidden="true"><span class="gi-tag">H-01</span></span><span class="gi-i"><svg viewBox="0 0 64 44" aria-hidden="true"><path d="M8 34C8 13 20 5 32 5s24 8 24 29Z" fill="#f7f7f4" stroke="#1b1420" stroke-width="2.6"/><path d="M22 8l3 26M42 8l-3 26" stroke="#d6d6cf" stroke-width="2.6" fill="none"/><path d="M34.6 12.6L28.6 18.4l6 5.6M33 14.6l3.4 3.2M31.6 19.6l3 2.8" fill="none" stroke="#731148" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M2 35h60" stroke="#1b1420" stroke-width="6" stroke-linecap="round"/></svg></span><b>Hard hat</b><span class="gi-st">On loan</span></button></li><li class="gi" data-g="vest"><button type="button" class="gi-b" aria-label="Return the hi-vis vest"><span class="gi-shelf" aria-hidden="true"><span class="gi-tag">V-02</span></span><span class="gi-i"><svg viewBox="0 0 64 56" aria-hidden="true"><path d="M20 4l12 10 12-10 12 6-2 42H10L8 10Z" fill="#d7f23c" stroke="#1b1420" stroke-width="2.6" stroke-linejoin="round"/><path d="M32 14v38" stroke="#1b1420" stroke-width="2"/><path d="M10 32h44M10 41h44" stroke="#eef2f4" stroke-width="4"/><path d="M10 32h44M10 41h44" stroke="#9aa6ad" stroke-width="1" stroke-dasharray="2 2"/></svg></span><b>Hi-vis vest</b><span class="gi-st">On loan</span></button></li><li class="gi" data-g="curio"><button type="button" class="gi-b" aria-label="Return the curiosity"><span class="gi-shelf" aria-hidden="true"><span class="gi-tag">C-03</span></span><span class="gi-i"><svg viewBox="0 0 64 56" aria-hidden="true"><path d="M32 6C21 6 14 14 14 23c0 7 4 11 6 15h24c2-4 6-8 6-15 0-9-7-17-18-17Z" fill="#ffe27a" stroke="#1b1420" stroke-width="2.6"/><path d="M23 44h18M25 50h14" stroke="#1b1420" stroke-width="2.6" stroke-linecap="round"/><path d="M32 0v-0M6 22H2M62 22h-4M12 6l-3-3M52 6l3-3" stroke="#e0a400" stroke-width="2.6" stroke-linecap="round"/></svg></span><b>Curiosity</b><span class="gi-st">On loan</span></button></li></ul>
+            <p class="gear-say" aria-live="polite"></p>
+            <p class="gear-a"><a class="cy-btn" href="index.html#contact">Let’s talk</a><a class="cy-btn soft" href="index.html#portfolio">More projects</a><a class="cy-btn soft" href="#gate">Back to <span class="g-the">the </span>gate ↑</a></p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  
+    <!-- what's next: a small teaser for the next case study (not a frame, so the page's own trackers don't count it) -->
+    <aside class="next-cs" style="--nc:#ffd9c4" aria-labelledby="next-cs-h">
+      <p class="nc-k">Next case study <span>· 1 of 4</span></p>
+      <a class="nc-card" href="paws.html">
+        <span class="nc-img"><img src="assets/paws-cover.webp" width="1015" height="617" alt="" loading="lazy" decoding="async"></span>
+        <span class="nc-t"><small>Web app · Pet care</small><b id="next-cs-h">PAWS</b><span>A web app for busy pet owners: profiles, vet bookings, grooming and shopping, all in one place.</span><em class="nc-go">View case study <i aria-hidden="true">→</i></em></span>
+      </a>
+    </aside>
+    <p class="pv-foot" style="margin:40px auto 28px;padding:0 20px;text-align:center;font:500 calc(13px * var(--ts, 1))/1.5 Chivo,system-ui,sans-serif;opacity:.75"><a href="privacy.html" style="color:inherit;text-underline-offset:3px">Privacy &amp; terms</a> · No cookies, no tracking<br><a href="https://open-meteo.com/" target="_blank" rel="noopener" style="color:inherit;text-underline-offset:3px">Weather data by Open-Meteo.com</a></p>
+</main>
+</div>
+
+<!-- the project schedule: one bar per sheet, approved as you finish it -->
+<aside class="gantt" aria-label="Reading progress as a project schedule">
+  <p class="gt-h">Project schedule <b class="gt-c">0/9</b></p>
+  <ol class="gt-l"></ol>
+  <p class="gt-x">Task done: your reading, not real data.</p>
+</aside>
+
+<dialog class="lightbox" aria-label="Enlarged screen"><button class="lb-x" type="button" aria-label="Close">×</button><img alt=""></dialog>
+<script>
+  // the French words are only downloaded when they are needed; if they fail to arrive, the page stays English
+  if (document.documentElement.lang === 'fr-CA') {
+    // if the French can't load, show the English
+    addEventListener('error', function (e) { if (e.target.id === 'fr-js') { document.documentElement.lang = 'en'; document.documentElement.classList.remove('fr-wait'); } }, true);
+    document.write('<script id="fr-js" src="fr-cyber.js?v=ba929a9b"><\/script>');
+  }
+</script>
+<script src="case.js?v=0ff4d2ca" defer></script>
+<script src="cyber.js?v=3c4be5b9" defer></script>
+<script>window.MINI_PAGE = {"outfit": "cyber", "sel": ".cs-canvas > .fr", "lines": {"gate": "Pass <b>printed</b>? 🪪", "problem": "File the <b>mess</b> 🗂", "scope": "The <b>scope</b> of work", "crew": "Meet the <b>crew</b> 👷", "people": "Flip the <b>badges</b> ↻", "bids": "Open the <b>bids</b> ✉️", "screens": "The <b>site walk</b> ✨", "system": "Check the <b>materials</b>", "handover": "Scan out at the <b>gate</b> 🧾"}, "about": {"gate": "The site gate of the Cyberstruct case study. Print your visitor pass.", "problem": "The messy site office, filed into Cyberstruct.", "scope": "Seven goals and four business risks.", "crew": "Who the app is for, and what they asked for.", "people": "John runs the site, Sarah runs the projects.", "bids": "Fieldwire, Procore and PlanGrid, and the room they leave.", "screens": "Six of the seventeen final screens, pinned.", "system": "The design system, as a materials schedule.", "handover": "The exit gate: scan your pass for a receipt of your visit."}}</script>
+<script src="mini.js?v=41" defer></script>
+<script src="lang.js?v=96faf408" defer></script>
+<script src="read.js?v=a5ffad8c" data-page="cyber" defer></script>
+</body>
+</html>

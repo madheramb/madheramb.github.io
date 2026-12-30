@@ -1,4 +1,5 @@
+# madheramb.com: everything is public, come on in.
 User-agent: *
 Allow: /
 
-Sitemap: https://www.madheramb.com/sitemap.xml
+Sitemap: https://madheramb.com/sitemap.xml

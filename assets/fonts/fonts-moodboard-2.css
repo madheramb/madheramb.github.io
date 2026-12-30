@@ -1,0 +1,82 @@
+/* Self-hosted copy of https://fonts.googleapis.com/css2 fonts (SIL Open Font License). */
+@font-face {
+  font-family: 'Alfa Slab One';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url(alfa-slab-one-e11c97e0bc.woff2) format('woff2');
+  unicode-range: U+20, U+2c, U+2e, U+41, U+43-47, U+49, U+4d-50, U+52-54, U+61-69, U+6b-70, U+72-77, U+79;
+}
+@font-face {
+  font-family: 'Comfortaa';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url(comfortaa-8a7d5c0bab.woff2) format('woff2');
+  unicode-range: U+20, U+2c, U+2e, U+41, U+43-47, U+49, U+4d-50, U+52-54, U+61-69, U+6b-70, U+72-77, U+79;
+}
+@font-face {
+  font-family: 'Fraunces';
+  font-style: normal;
+  font-weight: 800;
+  font-display: swap;
+  src: url(fraunces-6bcaef6d21.woff2) format('woff2');
+  unicode-range: U+20, U+2c, U+2e, U+41, U+43-47, U+49, U+4d-50, U+52-54, U+61-69, U+6b-70, U+72-77, U+79;
+}
+@font-face {
+  font-family: 'Nunito Sans';
+  font-style: normal;
+  font-weight: 700;
+  font-stretch: 100%;
+  font-display: swap;
+  src: url(nunito-sans-6fdc65688e.woff2) format('woff2');
+  unicode-range: U+20, U+2c, U+2e, U+41, U+43-47, U+49, U+4d-50, U+52-54, U+61-69, U+6b-70, U+72-77, U+79;
+}
+@font-face {
+  font-family: 'Permanent Marker';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url(permanent-marker-5a7efe5645.woff2) format('woff2');
+  unicode-range: U+20, U+2c, U+2e, U+41, U+43-47, U+49, U+4d-50, U+52-54, U+61-69, U+6b-70, U+72-77, U+79;
+}
+@font-face {
+  font-family: 'Pinyon Script';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url(pinyon-script-bbdaa678dc.woff2) format('woff2');
+  unicode-range: U+20, U+2c, U+2e, U+41, U+43-47, U+49, U+4d-50, U+52-54, U+61-69, U+6b-70, U+72-77, U+79;
+}
+@font-face {
+  font-family: 'Poppins';
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url(poppins-07196edb2a.woff2) format('woff2');
+  unicode-range: U+20, U+2c, U+2e, U+41, U+43-47, U+49, U+4d-50, U+52-54, U+61-69, U+6b-70, U+72-77, U+79;
+}
+@font-face {
+  font-family: 'Shantell Sans';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url(shantell-sans-57d32e46bf.woff2) format('woff2');
+  unicode-range: U+20, U+2c, U+2e, U+41, U+43-47, U+49, U+4d-50, U+52-54, U+61-69, U+6b-70, U+72-77, U+79;
+}
+@font-face {
+  font-family: 'Shantell Sans';
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url(shantell-sans-57d32e46bf.woff2) format('woff2');
+  unicode-range: U+20, U+2c, U+2e, U+41, U+43-47, U+49, U+4d-50, U+52-54, U+61-69, U+6b-70, U+72-77, U+79;
+}
+@font-face {
+  font-family: 'Shantell Sans';
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url(shantell-sans-57d32e46bf.woff2) format('woff2');
+  unicode-range: U+20, U+2c, U+2e, U+41, U+43-47, U+49, U+4d-50, U+52-54, U+61-69, U+6b-70, U+72-77, U+79;
+}

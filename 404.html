@@ -1,0 +1,221 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-yw0C5SJBR4NyEAsAhri6Kk0gQnTLzdyRc4I3pGwu7Ec=' 'sha256-oo2wYUjKnB0C3blVR31ejtkiv5XU4cLowUXLJrsecyM=' 'sha256-awB+EB91tBlvvVRL0zUZr8jC64nvD0msD110cTV0a4A='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self' https://api.open-meteo.com; object-src 'none'; frame-src 'none'; base-uri 'self'; form-action 'self'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<script src="/consent.js?v=7"></script>
+<script src="/tools.js?v=d238ca12"></script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>404 · The zero quit — Heramb Pradip Pawar</title>
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#f4592a">
+<link rel="icon" href="/assets/logo.svg" type="image/svg+xml">
+<script>
+  // English unless the visitor picked French (the EN / FR button, or a link ending in ?lang=fr).
+  (function () {
+    var h = document.documentElement, q = (/[?&]lang=(en|fr)\b/.exec(location.search) || [])[1], l = q;
+    try { if (q) localStorage.setItem('hp-lang', q); else l = localStorage.getItem('hp-lang'); } catch (e) {}
+    if (l !== 'fr') return;
+    h.lang = 'fr-CA'; h.classList.add('fr-wait');                       // hidden for a blink, so English never flashes first
+    setTimeout(function () { h.classList.remove('fr-wait'); }, 4000);   // never leave the page hidden
+  })();
+</script>
+<!-- root-relative paths: this page is served at any broken address, however deep -->
+<link rel="stylesheet" href="/assets/fonts/fonts-404.css">
+<link rel="stylesheet" href="/scrollbar.css?v=1f8aa0d9">
+<link rel="stylesheet" href="/cursor.css?v=1">
+<style>
+  :root { --bg: #f4592a; --ink: #121418; --font: "Chivo", system-ui, sans-serif; }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; overflow-x: clip; }
+  body { display: flex; flex-direction: column; min-height: 100vh; min-height: 100dvh; background: var(--bg); color: var(--ink); font: 500 calc(16px * var(--ts, 1))/1.5 var(--font); -webkit-font-smoothing: antialiased; }
+  a { color: inherit; }
+  :focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
+  .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+  .top { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 24px clamp(18px, 3.4vw, 48px) 0; }
+  .logo { display: grid; place-items: center; width: 44px; height: 44px; border-radius: 10px; background: #fff; }
+  .logo img { width: 28px; height: 28px; }
+  .back, .btn { display: inline-flex; align-items: center; justify-content: center; border-radius: 99px; font-weight: 800; text-decoration: none; }
+  .back { min-height: 44px; padding: 0 18px; background: var(--ink); color: #fff; font-size: calc(14px * var(--ts, 1)); }
+
+  main { flex: 1; display: grid; grid-template-columns: minmax(0, 1fr); align-content: center; justify-items: center; padding: 28px 20px 36px; text-align: center; }
+
+  /* 4 (Little H) 4: everything here is sized in em, so it scales as one piece */
+  .z { position: relative; display: flex; align-items: center; justify-content: center; font-size: clamp(104px, min(33vw, 33vh), 320px); }
+  .z > b { color: #fff; font-weight: 900; line-height: .8; letter-spacing: -.05em; user-select: none; }
+  .lh { width: .92em; margin: 0 .03em; rotate: -4deg; transform-origin: 50% 85%; transition: rotate .7s cubic-bezier(.34, 1.4, .64, 1); filter: drop-shadow(0 .05em .07em rgba(0, 0, 0, .2)); }
+  .lh svg { display: block; width: 100%; height: auto; overflow: visible; }
+  .pu { transition: transform .1s ease-out; }
+  .eye { transform-box: fill-box; transform-origin: 50% 60%; animation: blink 5.2s infinite; }
+  @keyframes blink { 0%, 95%, 100% { transform: none; } 97.5% { transform: scaleY(.08); } }
+  .specs { transform-origin: 30px 28px; transition: transform .9s cubic-bezier(.3, 1.3, .5, 1); }
+  .shut { opacity: 0; }
+  .asleep .open { opacity: 0; } .asleep .shut { opacity: 1; }
+  .asleep .specs { transform: translateY(4.6px) rotate(5deg); }
+  .asleep .lh { rotate: 9deg; }
+  .awake .lh { animation: jolt .5s ease-out; }
+  @keyframes jolt { 25% { translate: 0 -.1em; scale: 1.05; } 60% { translate: 0 .02em; } }
+
+  .say { position: absolute; left: 65%; bottom: 97%; z-index: 2; padding: 8px 13px; border-radius: 13px 13px 13px 2px; background: var(--ink); color: #fff; font-size: clamp(12px, .05em, 15px); font-weight: 700; line-height: 1.3; white-space: nowrap; rotate: 4deg; }
+  .badge { position: absolute; left: 50%; top: 96%; translate: -50% 0; padding: 6px 11px; border-radius: 4px; background: #fff; font-size: clamp(11px, .042em, 13px); font-weight: 800; letter-spacing: .04em; line-height: 1.2; white-space: nowrap; rotate: -3deg; }
+  .zz { position: absolute; left: 33%; top: -.02em; color: #fff; font-weight: 900; line-height: 1; opacity: 0; pointer-events: none; }
+  .zz i { position: absolute; left: 0; top: 0; font-size: .13em; font-style: normal; } .zz i + i { left: -.3em; font-size: .19em; }
+  .asleep .zz { opacity: 1; }
+  .asleep .zz i { animation: float 2.6s ease-in-out infinite; } .asleep .zz i + i { animation-delay: .7s; }
+  @keyframes float { 0% { opacity: 0; transform: translateY(.5em); } 40% { opacity: 1; } 100% { opacity: 0; transform: translate(-.4em, -.9em); } }
+
+  h1 { margin: clamp(38px, 6vh, 60px) 0 0; max-width: 17em; color: #fff; font-weight: 900; font-size: clamp(2rem, 1.2rem + 3vw, 3.6rem); line-height: 1; letter-spacing: -.02em; text-wrap: balance; }
+  .lead { margin: 14px 0 0; max-width: 40em; font-size: clamp(1rem, .9rem + .4vw, 1.19rem); font-weight: 600; text-wrap: balance; }
+
+  .find { position: relative; width: min(600px, 100%); margin-top: 24px; }
+  .field { display: flex; padding: 6px; border-radius: 99px; background: #fff; box-shadow: 0 10px 24px rgba(0, 0, 0, .13); }
+  .field:focus-within { outline: 3px solid var(--ink); outline-offset: 2px; }
+  .field input { flex: 1; min-width: 0; padding: 0 8px 0 18px; border: 0; outline: 0; background: none; color: var(--ink); font: 600 calc(16px * var(--ts, 1))/1 var(--font); text-overflow: ellipsis; -webkit-appearance: none; appearance: none; }
+  .field input::placeholder { color: #62666f; opacity: 1; font-weight: 500; }
+  .field button { flex: none; min-height: 44px; padding: 0 22px; border: 0; border-radius: 99px; background: var(--ink); color: #fff; font: 800 calc(15px * var(--ts, 1))/1 var(--font); }
+  .hits { list-style: none; position: absolute; z-index: 5; left: 0; right: 0; top: calc(100% + 8px); margin: 0; padding: 8px; border-radius: 20px; background: #fff; box-shadow: 0 18px 40px rgba(0, 0, 0, .25); text-align: left; }
+  .hits[hidden] { display: none; }
+  .hits a { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 44px; padding: 0 14px; border-radius: 12px; font-weight: 800; text-decoration: none; }
+  .hits a:hover, .hits a:focus-visible { background: #ffe3d9; }
+  .hits small { color: #565b64; font-size: calc(13px * var(--ts, 1)); font-weight: 600; } .hits p { margin: 0; padding: 10px 14px; font-weight: 600; }
+  .pop { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 0 14px; margin: 8px 0 0; font-size: calc(14px * var(--ts, 1)); font-weight: 700; }
+  .pop a { display: inline-flex; align-items: center; min-height: 32px; text-underline-offset: 3px; }
+
+  .row { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin-top: 14px; }
+  .btn { min-height: 50px; padding: 0 24px; border: 2px solid var(--ink); }
+  .btn.dark { background: var(--ink); color: #fff; }
+  @media (hover: hover) { .back:hover, .btn:hover, .field button:hover { background: #fff; color: var(--ink); } }
+
+  .foot { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 24px; margin: 0; padding: 0 clamp(18px, 3.4vw, 48px) 22px; font-size: calc(13px * var(--ts, 1)); font-weight: 600; }
+  .foot { padding-right: 76px; }
+  .foot .thumb { display: none; }
+  @media (hover: none) { .foot .mouse { display: none; } .foot .thumb { display: inline; } }
+  @media (max-width: 600px) {
+    main { padding-top: 58px; } .z { font-size: min(38vw, 30vh); min-height: 0; } .say { left: 52%; } .foot { justify-content: center; text-align: center; padding: 0 66px 22px; }
+    .field input { padding-left: 14px; } .field button { padding: 0 16px; }
+  }
+  @media (min-width: 601px) and (max-height: 780px) { main { padding: 26px 20px 20px; } .z { font-size: clamp(104px, 26vh, 200px); } h1 { margin-top: 32px; font-size: 2.6rem; } .lead { margin-top: 8px; } .find { margin-top: 16px; } .foot { padding-bottom: 14px; } }
+  @media (prefers-reduced-motion: reduce) { .eye, .awake .lh, .asleep .zz i { animation: none; } .lh, .specs, .pu { transition: none; } }
+  /* English / French switch */
+  @media (max-width: 360px) { :lang(fr) .say { left: 42%; } }
+  html.fr-wait body { visibility: hidden; }
+  .top-r { display: flex; align-items: center; gap: 10px; }
+  .lang-btn { min-width: 44px; min-height: 44px; padding: 0 10px; border: 2px solid var(--ink); border-radius: 99px; background: transparent; color: var(--ink); font: 800 calc(14px * var(--ts, 1))/1 var(--font); }
+  @media (hover: hover) { .lang-btn:hover { background: #fff; } }
+.skip{position:absolute;left:8px;top:-60px;z-index:50;padding:10px 14px;border-radius:6px;background:#121418;color:#fff;font-weight:700}.skip:focus{top:8px}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+  <a class="logo" href="/" aria-label="Heramb Pradip Pawar, home"><img src="/assets/logo.svg" width="28" height="28" alt=""></a>
+  <div class="top-r"><button class="lang-btn" type="button" lang="fr" aria-label="Voir cette page en français">FR</button><a class="back" href="/">Back to the portfolio</a></div>
+</header>
+
+<main id="main">
+  <p class="sr">Error 404: page not found.</p>
+  <div class="z" id="z" aria-hidden="true">
+    <b>4</b>
+    <div class="lh"><svg viewBox="6 1 48 50" focusable="false"><ellipse cx="11" cy="29" rx="3.8" ry="5" fill="#ebbd9b" stroke="#1a1a1a" stroke-width="1.4"/><ellipse cx="49" cy="29" rx="3.8" ry="5" fill="#ebbd9b" stroke="#1a1a1a" stroke-width="1.4"/><ellipse cx="30" cy="28" rx="18.5" ry="20.5" fill="#ebbd9b" stroke="#1a1a1a" stroke-width="1.6"/><path d="M11.7 30.5C9.6 14 13 5 22 4C27 3 34 3 40 4.5C47.5 6.5 51 14 48.3 30.5C47.6 22 46 17.6 43.6 15.6C38 14 22 14 16.4 15.6C14 17.6 12.4 22 11.7 30.5Z" fill="#2b1d17" stroke="#1a1a1a" stroke-width="1.2"/><g class="k-pencil"><path d="M43.6 11.4L50.6 24.4" stroke="#1a1a1a" stroke-width="3.6" stroke-linecap="round"/><path d="M44.4 12.9L50.4 24" stroke="#ffc94d" stroke-width="2"/><path d="M43.8 11.8L44.6 13.3" stroke="#ff8a8a" stroke-width="2.2"/><path d="M44.5 13.2L45.4 14.8" stroke="#c3c8cf" stroke-width="2.2"/></g><path d="M19.6 11l3.6-4.4M24.8 10.2l4.2-5M30.4 10l3.8-4.6M35.8 10.4l3.4-3.8" stroke="#6d5a52" stroke-width="1.1" stroke-linejoin="round" fill="none" stroke-linecap="round"/><path d="M12 30C12 43 20 50.5 30 51.8C40 50.5 48 43 48 30C45.8 36.4 42.4 41.6 38.2 44.2C35.4 45.9 32.6 46.4 30 46.4C27.4 46.4 24.6 45.9 21.8 44.2C17.6 41.6 14.2 36.4 12 30Z" fill="#2b1d17"/><path d="M22.6 44.6C22.4 40.6 23.4 37.6 26.6 37C27.8 36.8 29 37 30 37.5C31 37 32.2 36.8 33.4 37C36.6 37.6 37.6 40.6 37.4 44.6L35.4 44.8C35.6 42.6 35.2 40.8 34 40.1C32.8 39.5 31.4 39.4 30 39.8C28.6 39.4 27.2 39.5 26 40.1C24.8 40.8 24.4 42.6 24.6 44.8Z" fill="#2b1d17"/><path d="M27.2 44.8C28.4 43.9 31.6 43.9 32.8 44.8L32 48.4H28Z" fill="#2b1d17"/><path class="smile" d="M26.8 41.5q3.2 2 6.4 0" fill="none" stroke="#c98a7a" stroke-width="1.7" stroke-linecap="round"/><ellipse cx="30" cy="34.4" rx="2.4" ry="1.4" fill="#d9a07e"/><path d="M30.8 29.8c.4 2 1.4 3.6.8 4.8-.6.9-2 1-2.9.4" fill="none" stroke="#a9745a" stroke-width="1.2" stroke-linecap="round"/><g fill="#f2a48f" opacity=".6"><ellipse cx="20.6" cy="33.8" rx="2.4" ry="1.1"/><ellipse cx="39.4" cy="33.8" rx="2.4" ry="1.1"/></g><g fill="#2b1d17"><path d="M16.8 22C19.4 19.2 23.4 18.6 26.8 20.1L26.3 21.8C23.2 20.8 20 21.2 17.6 22.8Z"/><path d="M43.2 22C40.6 19.2 36.6 18.6 33.2 20.1L33.7 21.8C36.8 20.8 40 21.2 42.4 22.8Z"/></g><defs><clipPath id="el"><ellipse cx="22.5" cy="28.2" rx="2.8" ry="2"/></clipPath><clipPath id="er"><ellipse cx="37.5" cy="28.2" rx="2.8" ry="2"/></clipPath></defs><g class="open"><g class="eye"><ellipse cx="22.5" cy="28.2" rx="2.8" ry="2" fill="#fff"/><g clip-path="url(#el)"><g class="pu"><circle cx="22.5" cy="28.2" r="1.6" fill="#6b4a2e"/><circle cx="22.5" cy="28.2" r=".75" fill="#2b1d17"/><circle cx="23.1" cy="27.6" r=".45" fill="#fff"/></g></g><path d="M19.5 27.9q3-2.6 6 0" fill="none" stroke="#2b1d17" stroke-width=".9" stroke-linecap="round"/></g><g class="eye"><ellipse cx="37.5" cy="28.2" rx="2.8" ry="2" fill="#fff"/><g clip-path="url(#er)"><g class="pu"><circle cx="37.5" cy="28.2" r="1.6" fill="#6b4a2e"/><circle cx="37.5" cy="28.2" r=".75" fill="#2b1d17"/><circle cx="38.1" cy="27.6" r=".45" fill="#fff"/></g></g><path d="M34.5 27.9q3-2.6 6 0" fill="none" stroke="#2b1d17" stroke-width=".9" stroke-linecap="round"/></g></g><path class="shut" d="M19.6 28.2q2.9 1.9 5.8 0M34.6 28.2q2.9 1.9 5.8 0" fill="none" stroke="#2b1d17" stroke-width="1.1" stroke-linecap="round"/><g class="specs"><g fill="rgba(255,255,255,.16)" stroke="#9aa0b5" stroke-width="1.3"><rect x="16.2" y="23.4" width="12.2" height="9.6" rx="3.8"/><rect x="31.6" y="23.4" width="12.2" height="9.6" rx="3.8"/></g><path d="M28.4 26.6q1.6-1.1 3.2 0M16.2 26.4l-4.2-.8M43.8 26.4l4.2-.8" stroke="#9aa0b5" stroke-width="1.3" fill="none" stroke-linecap="round"/><path d="M18.6 25.4l2-1.4M34 25.4l2-1.4" stroke="#fff" stroke-width="0.8" opacity=".8" stroke-linecap="round"/></g></svg></div>
+    <b>4</b>
+    <span class="say" id="say">Hi. I’m the zero now.</span>
+    <span class="badge">TEMP · UNPAID · DOING MY BEST</span>
+    <span class="zz"><i>z</i><i>Z</i></span>
+  </div>
+
+  <h1>The real zero quit. I’m covering its shift.</h1>
+  <p class="lead">It left a note saying “gone to find myself” and took this page with it.</p>
+
+  <form class="find" id="find" role="search">
+    <label class="sr" for="q">Search the site</label>
+    <div class="field"><input id="q" type="search" placeholder="What were you after? I’ll pretend I know where it is." autocomplete="off"><button type="submit">Find it</button></div>
+    <ul class="hits" id="hits" hidden></ul>
+    <p class="sr" id="count" role="status"></p>
+  </form>
+  <p class="pop"><span>Popular:</span> <a href="/#portfolio">case studies</a> <a href="/resume.html">the CV</a> <a href="/moodboard.html">moodboard</a> <a href="/#contact">say hi</a></p>
+  <div class="row">
+    <a class="btn dark" href="/">Take me home →</a>
+    <a class="btn" href="mailto:madheramb@gmail.com?subject=Missing%20zero%20(broken%20link)">Report the missing zero</a>
+  </div>
+</main>
+
+<footer class="foot"><span>Error 404 · page not found · zero not found either</span><span class="mouse">Little H is watching your cursor. He means well.</span><span class="thumb">Little H is watching your thumb. He means well.</span></footer>
+
+<script>
+  // French words, only fetched when French is chosen; if they can't load, the page stays in English
+  if (document.documentElement.lang === 'fr-CA') {
+    // if the French can't load, show the English
+    addEventListener('error', function (e) { if (e.target.id === 'fr-js') { document.documentElement.lang = 'en'; document.documentElement.classList.remove('fr-wait'); } }, true);
+    document.write('<script id="fr-js" src="/fr-404.js?v=3f17dcad"><\/script>');
+  }
+</script>
+<script>
+(() => {
+  const T = window.hpTr || ((s) => s), FR = !!window.hpTr;   // French page: French names and words to search by
+  const $ = (id) => document.getElementById(id), z = $('z'), say = $('say'), q = $('q'), hits = $('hits'), count = $('count');
+
+  // ---- search: the site's real pages and sections
+  const PLACES = [
+    ['Home', '/', 'Page', 'home start intro hello heramb'], ['About', '/#about', 'Section', 'about me bio story who'],
+    ['Skills', '/#skills', 'Section', 'skills tools research prototyping figma'], ['Process', '/#process', 'Section', 'process how i work method'],
+    ['Work', '/#portfolio', 'Section', 'work projects case studies study portfolio'], ['PAWS', '/paws.html', 'Case study', 'paws pet care web app case study work'],
+    ['Elderly Watch', '/elderly.html', 'Case study', 'elderly watch health healthcare case study work'], ['HiveBuilds', '/hive.html', 'Case study', 'hive builds proptech property case study work'],
+    ['Cyberstruct', '/cyber.html', 'Case study', 'cyber struct construction case study work'], ['Experience', '/#experience', 'Section', 'experience journey jobs career'],
+    ['Education', '/#learning', 'Section', 'learning courses certificates education'], ['Awards', '/#awards', 'Section', 'awards certifications'],
+    ['CV', '/resume.html', 'Page', 'cv resume résumé download hire'], ['Contact', '/#contact', 'Section', 'contact email hire talk chat say hi'],
+    ['Moodboard', '/moodboard.html', 'Page', 'moodboard brand colours colors type inspiration design system'], ['Privacy', '/privacy.html', 'Page', 'privacy terms cookies data'],
+  ];
+  if (FR) {
+    const MORE = ['accueil bonjour', 'a propos histoire qui', 'competences outils recherche', 'demarche methode processus', 'projets travail etudes de cas', 'animaux etude de cas projets', 'sante aines personnes agees etude de cas projets', 'immeubles immobilier etude de cas projets', 'chantier etude de cas projets', 'parcours emplois carriere', 'formation cours certificats etudes', 'prix certifications', 'telecharger embaucher curriculum', 'courriel ecrire parler bonjour', 'marque couleurs typographie inspiration', 'confidentialite conditions temoins donnees vie privee'];
+    PLACES.forEach((p, i) => { p[0] = T(p[0]); p[2] = T(p[2]); p[3] += ' ' + MORE[i]; });
+  }
+  const fold = (s) => s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');   // accents don't matter
+  const find = (t) => { const k = fold(t.trim()); return k ? PLACES.filter(([n, , , tags]) => fold(n).includes(k) || fold(tags).includes(k)).sort((a, b) => fold(b[0]).startsWith(k) - fold(a[0]).startsWith(k)) : []; };
+  const close = () => { hits.hidden = true; };
+  const render = () => {
+    const typed = q.value.trim(), list = find(typed).slice(0, 5);
+    hits.hidden = !typed;
+    hits.innerHTML = list.length ? list.map(([n, h, k]) => `<li><a href="${h}">${n}<small>${k}</small></a></li>`).join('') : '<li><p>Not here either. Try “work”, “CV” or “contact”.</p></li>';
+    count.textContent = typed ? (list.length ? list.length + (list.length > 1 ? ' results' : ' result') : 'No results. Try work, CV or contact.') : '';
+  };
+  q.addEventListener('input', render);
+  q.addEventListener('focus', () => { if (q.value.trim()) render(); });
+  $('find').addEventListener('submit', (e) => {
+    e.preventDefault();
+    const hit = find(q.value)[0];
+    if (hit) { location.href = hit[1]; return; }
+    if (!q.value.trim()) say.textContent = T('Give me a word. Any word.');
+    q.focus();
+  });
+  $('find').addEventListener('keydown', (e) => { if (e.key === 'Escape') { close(); q.focus(); } });
+  $('find').addEventListener('focusout', (e) => { if (e.relatedTarget && !$('find').contains(e.relatedTarget)) close(); });
+  document.addEventListener('pointerdown', (e) => { if (!$('find').contains(e.target)) close(); });
+
+  if (innerWidth < 600) q.placeholder = T('What were you after?');
+
+  // ---- Little H: watches the pointer, naps after 6 quiet seconds
+  const pupils = z.querySelectorAll('.pu'), face = z.querySelector('.lh');
+  const NAP = 6000, UP = T('I’m up! I’m up.'); let timer, line = say.textContent;
+  const sleep = () => { line = say.textContent; say.textContent = T('5 more minutes…'); z.classList.remove('awake'); z.classList.add('asleep'); };
+  const stir = () => {
+    clearTimeout(timer); timer = setTimeout(sleep, NAP);
+    if (z.classList.contains('asleep')) { z.classList.replace('asleep', 'awake'); say.textContent = UP; setTimeout(() => { if (say.textContent === UP) say.textContent = line; }, 1800); if (line === UP) line = T('Hi. I’m the zero now.'); }
+  };
+  const look = (e) => {
+    stir();
+    const r = face.getBoundingClientRect(), dx = e.clientX - (r.left + r.width / 2), dy = e.clientY - (r.top + r.height * .55), d = Math.hypot(dx, dy) || 1, k = Math.min(1, d / 160);
+    pupils.forEach((p) => { p.style.transform = `translate(${(dx / d * 1.3 * k).toFixed(2)}px, ${(dy / d * .75 * k).toFixed(2)}px)`; });
+  };
+  addEventListener('pointermove', look, { passive: true });
+  addEventListener('pointerdown', look, { passive: true });
+  ['keydown', 'scroll', 'focusin'].forEach((t) => addEventListener(t, stir, { passive: true }));
+  document.addEventListener('visibilitychange', () => { document.hidden ? clearTimeout(timer) : stir(); });
+  stir();
+})();
+</script>
+<script src="/lang.js?v=96faf408" defer></script>
+<script src="/read.js?v=a5ffad8c" data-page="404" defer></script>
+</body>
+</html>

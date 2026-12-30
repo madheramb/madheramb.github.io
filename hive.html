@@ -1,0 +1,428 @@
+<!doctype html>
+<html lang="en" data-dark>
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-yw0C5SJBR4NyEAsAhri6Kk0gQnTLzdyRc4I3pGwu7Ec=' 'sha256-Sr5P6TySoIn/1hx7+M4+w6EV66G+aclEu+r7+PlNuy4=' 'sha256-JPHDBUEgwgJnbb6R4M7EfuwqdUHi9VWZhtA9v2S+xdg='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self' https://api.open-meteo.com; object-src 'none'; frame-src 'none'; base-uri 'self'; form-action 'self'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<script src="consent.js?v=7"></script>
+<script src="tools.js?v=d238ca12"></script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HiveBuilds case study — Heramb Pradip Pawar</title>
+<meta name="description" content="HiveBuilds: a smart building platform for managers and occupants. Energy, occupancy, maintenance, security and comfort in one place. A UX case study.">
+<link rel="canonical" href="https://madheramb.com/hive.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Heramb Pradip Pawar">
+<meta property="og:url" content="https://madheramb.com/hive.html">
+<meta property="og:title" content="HiveBuilds — a UX case study by Heramb Pradip Pawar">
+<meta property="og:description" content="One platform to run a smart building: energy, occupancy, maintenance, security and comfort.">
+<meta property="og:image" content="https://madheramb.com/assets/og-hive.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="HiveBuilds: the smart building management platform, from Heramb Pradip Pawar’s UX case study">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#2c2c2c">
+<link rel="icon" href="assets/logo.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<script>
+  // English unless the visitor picked French (the EN / FR button, or a link ending in ?lang=fr).
+  (function () {
+    var h = document.documentElement, q = (/[?&]lang=(en|fr)\b/.exec(location.search) || [])[1], l = q;
+    try { if (q) localStorage.setItem('hp-lang', q); else l = localStorage.getItem('hp-lang'); } catch (e) {}
+    if (l !== 'fr') return;
+    h.lang = 'fr-CA'; h.classList.add('fr-wait');                       // hidden for a blink, so English never flashes first
+    setTimeout(function () { h.classList.remove('fr-wait'); }, 4000);   // never leave the page hidden
+  })();
+</script>
+<link href="assets/fonts/fonts-hive.css" rel="stylesheet">
+<link rel="stylesheet" href="scrollbar.css?v=1f8aa0d9">
+<link rel="stylesheet" href="case.css?v=cd2a064e">
+<link rel="stylesheet" href="hive.css?v=6315a0bd">
+<link rel="stylesheet" href="cursor.css?v=1">
+<link rel="stylesheet" href="mini.css?v=30">
+<link rel="stylesheet" href="hive-dark.css?v=adad04a2" media="screen">
+</head>
+<body class="hv">
+<a class="skip" href="#lobby">Skip to the case study</a>
+
+<!-- Figma toolbar -->
+<header class="fg-top">
+  <div class="fg-left">
+    <a class="fg-logo" href="index.html" aria-label="Back to the portfolio"><img src="assets/logo.svg" width="28" height="28" alt=""></a>
+    <div class="fg-tools" aria-hidden="true">
+      <span class="on"><svg viewBox="0 0 24 24"><path d="M6 3l13 7.5-5.6 1.6L11 18z"/></svg></span>
+      <span><svg viewBox="0 0 24 24"><path d="M8 3v18M16 3v18M3 8h18M3 16h18"/></svg></span>
+      <span><svg viewBox="0 0 24 24"><path d="M5 5h14M12 5v14"/></svg></span>
+    </div>
+  </div>
+  <p class="fg-file"><span class="dim">Drafts</span><span class="sep">/</span><span class="dim">madheramb.com</span><span class="sep">/</span><b>HiveBuilds</b></p>
+  <div class="fg-right">
+    <span class="fg-read" aria-hidden="true"><i></i><b>0%</b></span>
+    <a class="fg-ghost" href="https://www.behance.net/gallery/176581725/HiveBuilds" target="_blank" rel="noopener">Behance ↗</a>
+    <button type="button" class="fg-theme" aria-pressed="false" aria-label="Switch to dark mode"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="mo" d="M20 14.5A8.5 8.5 0 0 1 9.5 4 8.5 8.5 0 1 0 20 14.5z"/><g class="su"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.6M12 18.9v2.6M2.5 12h2.6M18.9 12h2.6M5.3 5.3l1.8 1.8M16.9 16.9l1.8 1.8M5.3 18.7l1.8-1.8M16.9 7.1l1.8-1.8"/></g></svg></button>
+    <button class="lang-btn" type="button" lang="fr" aria-label="Voir cette page en français">FR</button>
+    <a class="fg-present" href="index.html#portfolio"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M3 1.5v9l7.5-4.5z"/></svg>Back to portfolio</a>
+  </div>
+</header>
+
+<div class="cs-app">
+  <nav class="cs-layers" aria-label="Case study sections">
+    <p class="fg-h">Pages</p>
+    <ul class="fg-pages">
+      <li><a href="index.html">Portfolio</a></li>
+      <li><a href="moodboard.html">Moodboard</a></li>
+      <li><a href="paws.html">PAWS</a></li>
+      <li><a href="elderly.html">Elderly Watch</a></li>
+      <li class="on"><span>HiveBuilds</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg></li>
+      <li><a href="cyber.html">Cyberstruct</a></li>
+    </ul>
+    <p class="fg-h">Floors</p>
+    <ol class="cs-tree"></ol>
+  </nav>
+
+  <main class="cs-canvas">
+    <!-- the elevator's floor display: stays at the top while you ride -->
+    <div class="ld" aria-hidden="true"><span class="ld-a">▲</span><b class="ld-n">L</b><span class="ld-t">Lobby</span></div>
+
+    <!-- Lobby · cover -->
+    <section class="fr" id="lobby" data-name="Lobby · Cover" data-floor="L">
+      <p class="fr-label">Lobby · HiveBuilds</p>
+      <div class="fr-body hv-lobby">
+        <div class="lb-t">
+          <p class="hv-k">UX case study · Web platform · Proptech</p>
+          <h1 class="hv-h1"><span class="hv-mark" aria-hidden="true"><svg viewBox="0 0 60 52"><path d="M15 2h30l15 24-15 24H15L0 26z"/><path class="in" d="M21 14h18l9 12-9 12H21l-9-12z"/></svg></span>HiveBuilds<span class="sr-only">: a UX case study</span></h1>
+          <p class="lb-s">A smart building management platform that brings energy, occupancy, maintenance, security and comfort into one place, for the people who run buildings and the people who work in them.</p>
+          <dl class="lb-meta">
+            <div><dt>My role</dt><dd>UX research, personas, journey map, user flow, UI design</dd></div>
+            <div><dt>Tools</dt><dd>Figma, Illustrator, Photoshop</dd></div>
+            <div><dt>For</dt><dd>Building managers and occupants</dd></div>
+          </dl>
+          <p class="lb-a"><a class="hv-btn" href="#problem">Take the elevator ↑</a><span class="lb-r" data-read>⏱ — min read</span></p>
+        </div>
+        <div class="lb-tower" aria-hidden="true">
+          <svg viewBox="0 0 340 460" class="tw">
+            <defs>
+              <pattern id="hexes" width="34" height="58.9" patternUnits="userSpaceOnUse" patternTransform="scale(.7)"><path d="M17 0l17 9.8v19.6L17 39.3 0 29.4V9.8zM17 39.3v19.6" fill="none" stroke="rgba(255,255,255,.22)" stroke-width="1.6"/></pattern>
+            </defs>
+            <rect x="40" y="40" width="260" height="400" rx="6" class="tw-body"/>
+            <rect x="40" y="40" width="260" height="400" rx="6" fill="url(#hexes)"/>
+            <g class="tw-floors"></g>
+            <rect x="140" y="384" width="60" height="56" rx="3" class="tw-door"/>
+            <path d="M24 440h292" class="tw-ground"/>
+            <path d="M150 40V18h40v22" class="tw-crown"/><circle cx="170" cy="14" r="5" class="tw-light"/>
+          </svg>
+          <p class="tw-note">Scroll up through the building. Only the floor you’re on has its lights on.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Floor 1 · problem -->
+    <section class="fr" id="problem" data-name="Floor 1 · Problem" data-floor="1">
+      <p class="fr-label">Floor 1 · Maintenance desk · Problem statement</p>
+      <div class="fr-body hv-f">
+        <div class="head"><p class="eyebrow">The problem</p><h2>Traditional buildings run on guesswork</h2>
+          <p class="lede">Managing commercial complexes, residential properties and public facilities is full of challenges that traditional building management can’t handle: energy efficiency, occupant comfort, maintenance, security, real-time data and space. Here is the building’s fault panel.</p></div>
+        <div class="faults" data-state="off">
+          <ul class="fault-l">
+            <li style="--i:0"><b>Energy inefficiency</b><span class="was">Poor control over lighting, HVAC and other systems wastes energy and raises costs.</span><span class="fix">Energy monitoring and optimization: track use in real time and get recommendations to cut it.</span></li>
+            <li style="--i:1"><b>Limited occupant comfort</b><span class="was">Suboptimal temperature control, poor air quality and little personal control make people uncomfortable.</span><span class="fix">Occupant-centric controls: comfort that adapts to occupancy and personal preferences.</span></li>
+            <li style="--i:2"><b>Ineffective maintenance</b><span class="was">Manual, reactive maintenance leads to unexpected breakdowns, downtime and repair bills.</span><span class="fix">Proactive maintenance and asset management: predictive alerts before things fail.</span></li>
+            <li style="--i:3"><b>Security and access</b><span class="was">Traditional lock-and-key systems compromise security and make access hard to manage.</span><span class="fix">Enhanced security and access control: keyless entry, camera integration and alerts.</span></li>
+            <li style="--i:4"><b>No real-time insights</b><span class="was">Without real-time data and analytics, problems are hard to spot and decisions are slow.</span><span class="fix">Real-time insights and analytics: dashboards and reports for data-driven decisions.</span></li>
+            <li style="--i:5"><b>Wasted space</b><span class="was">Unoptimized space usage leaves some areas empty and others overcrowded.</span><span class="fix">Occupancy management: see how spaces are used and plan them better.</span></li>
+            <li style="--i:6"><b>Too many disconnected devices</b><span class="was">Bringing different smart devices into one ecosystem is complex.</span><span class="fix">Seamless IoT integration: one platform to monitor and control every device.</span></li>
+          </ul>
+          <div class="fault-c">
+            <p class="fault-s" aria-live="polite"><b>7 faults</b> on the panel</p>
+            <button type="button" class="hv-btn fault-go" aria-pressed="false">Switch HiveBuilds on</button>
+            <p class="fault-n">Each fault maps to one part of the solution.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Floor 2 · people -->
+    <section class="fr" id="people" data-name="Floor 2 · Personas" data-floor="2">
+      <p class="fr-label">Floor 2 · Offices · Personas</p>
+      <div class="fr-body hv-f">
+        <div class="head"><p class="eyebrow">Who it’s for</p><h2>Two people, one building</h2>
+          <p class="lede">Emma runs the building. Mark works in it. HiveBuilds has to make both of their days easier.</p></div>
+        <div class="hp">
+          <div class="hp-tabs" role="tablist" aria-label="Choose a persona">
+            <button role="tab" id="t-emma" aria-controls="p-emma" aria-selected="true"><span class="hexav" aria-hidden="true">ES</span><span><b>Emma Smith</b><small>Building manager</small></span></button>
+            <button role="tab" id="t-mark" aria-controls="p-mark" aria-selected="false" tabindex="-1"><span class="hexav m" aria-hidden="true">MS</span><span><b>Mark Singh</b><small>Occupant</small></span></button>
+          </div>
+          <div class="hp-p" role="tabpanel" id="p-emma" aria-labelledby="t-emma">
+            <p class="hp-bg" style="max-width:60ch">Emma is 45 and has long experience overseeing commercial properties. She manages several office buildings and is responsible for their smooth running and for tenant satisfaction. She’s tech-savvy and always looking for ways to improve building performance while putting energy efficiency and sustainability first.</p>
+            <div class="hp-g">
+              <div class="card"><h3>Goals</h3><ul><li>Cut running costs without cutting comfort</li><li>Use less energy, and prove it</li><li>Keep tenants happy</li><li>Streamline maintenance and asset management</li></ul></div>
+              <div class="card"><h3>Challenges</h3><ul><li>Balancing occupant comfort with energy conservation</li><li>Managing a large number of maintenance tasks and service requests</li><li>Staying up to date with the latest smart building technologies</li></ul></div>
+              <div class="card pain"><h3>Pain points</h3><ul><li>Overwhelmed by maintenance tasks and asset tracking, which leads to delays and overlooked issues</li><li>Can’t find an all-in-one solution, so she juggles several platforms</li><li>Fears new technology without proper guidance could cause disruption</li></ul></div>
+              <div class="card gain"><h3>Gains</h3><ul><li>Lower operating costs and better overall efficiency</li><li>Energy-efficient, sustainable initiatives that match her values and her tenants’</li><li>Happier tenants through personalized services and smooth communication</li></ul></div>
+            </div>
+            <div class="emp"><p class="emp-h">Empathy map</p>
+              <div><h4>Says &amp; does</h4><p>“I want to implement smart solutions to improve tenant experiences.”</p><p>“Managing maintenance tasks and tracking assets can be overwhelming at times.”</p><p>“Energy optimization is crucial to reduce utility expenses and support sustainability goals.”</p></div>
+              <div><h4>Thinks &amp; feels</h4><p>Concerned about staying ahead in a competitive market</p><p>Driven to create a sustainable and efficient building</p><p>Wants a positive, comfortable environment for tenants</p></div>
+              <div><h4>Sees</h4><p>Opportunities in IoT and smart building technology</p><p>How tenants react to amenities and services</p><p>Energy consumption patterns worth improving</p></div>
+              <div><h4>Hears</h4><p>Tenant feedback about services and amenities</p><p>Industry experts and peers on best practices</p><p>News about energy-efficient technologies</p></div>
+            </div>
+          </div>
+          <div class="hp-p" role="tabpanel" id="p-mark" aria-labelledby="t-mark" hidden>
+            <p class="hp-bg">Mark is 30 and works in a modern office building managed with HiveBuilds. He’s environmentally conscious and appreciates buildings that put energy efficiency and sustainability first. He values a comfortable workspace that adapts to him and helps him be productive.</p>
+            <div class="hp-g">
+              <div class="card"><h3>Goals</h3><ul><li>Work in a comfortable, personalized environment</li><li>Be part of a green, eco-friendly workplace</li><li>Easily contact building management about requests or concerns</li></ul></div>
+              <div class="card"><h3>Challenges</h3><ul><li>Balancing his own comfort with saving energy</li><li>Finding ways to take part in the building’s sustainability efforts</li><li>Getting around the building’s amenities and services efficiently</li></ul></div>
+              <div class="card pain"><h3>Pain points</h3><ul><li>Wants a comfortable workspace while still supporting sustainable practices</li><li>Doesn’t know how to contribute to a greener workplace</li><li>Wants amenities and services to be simple and intuitive</li></ul></div>
+              <div class="card gain"><h3>Gains</h3><ul><li>A comfortable, personalized space that helps his productivity and well-being</li><li>A green workplace that matches his values</li><li>Quick, easy contact with building management and fast fixes</li></ul></div>
+            </div>
+            <div class="emp"><p class="emp-h">Empathy map</p>
+              <div><h4>Says &amp; does</h4><p>“I love working in an office with natural light and a pleasant atmosphere.”</p><p>“It would be great to have more control over my workspace temperature and lighting.”</p><p>“I want to contribute to the building’s energy-saving efforts.”</p></div>
+              <div><h4>Thinks &amp; feels</h4><p>Values sustainable, eco-friendly buildings</p><p>Wants a comfortable, personalized workspace</p><p>Appreciates management that listens to tenants</p></div>
+              <div><h4>Sees</h4><p>Changes in the office, like lighting adjustments</p><p>Other occupants using smart building features</p><p>Energy-saving initiatives around the building</p></div>
+              <div><h4>Hears</h4><p>About the building’s reputation for sustainability</p><p>Colleagues’ good experiences with amenities</p><p>Updates from management about new features</p></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Floor 3 · audience and needs -->
+    <section class="fr" id="needs" data-name="Floor 3 · Needs &amp; audience" data-floor="3">
+      <p class="fr-label">Floor 3 · The hive · User needs and target audience</p>
+      <div class="fr-body hv-f">
+        <div class="head"><p class="eyebrow">What they need</p><h2>Six needs, one hive</h2>
+          <p class="lede">What building managers and occupants told me they need. Open a cell.</p></div>
+        <div class="comb">
+          <details class="cell"><summary><span>⚡</span>Energy efficiency</summary><p>Managers want to cut energy use and utility costs and work more sustainably, with real-time monitoring and data to find savings.</p></details>
+          <details class="cell"><summary><span>🌡️</span>Occupant comfort</summary><p>Occupants want temperature, lighting and ventilation that adapt to their preferences and to how full the space is.</p></details>
+          <details class="cell"><summary><span>🗂️</span>Centralized management</summary><p>One place to monitor and control every smart device and system, with seamless integration between them.</p></details>
+          <details class="cell"><summary><span>🔧</span>Predictive maintenance</summary><p>Spot equipment problems before they escalate, with data that helps schedule maintenance and reduce downtime.</p></details>
+          <details class="cell"><summary><span>🔒</span>Security and safety</summary><p>Access control, camera integration and emergency alerts that keep the building and its people safe.</p></details>
+          <details class="cell"><summary><span>👆</span>Easy to use</summary><p>Intuitive dashboards, clear visuals and straightforward controls, for managers and occupants alike.</p></details>
+        </div>
+        <h3 class="sub">Who it’s for</h3>
+        <ul class="aud">
+          <li><b>Commercial building managers</b>Facility and property managers running office complexes, shopping malls and hotels.</li>
+          <li><b>Residential property managers</b>Managing apartment complexes, condominiums and gated communities.</li>
+          <li><b>Corporate real estate teams</b>Managing the real estate portfolios of large corporations.</li>
+          <li><b>Building owners and investors</b>Raising the value and appeal of their properties.</li>
+          <li><b>Smart device manufacturers</b>IoT makers who want their products to plug into one platform.</li>
+          <li><b>Smart city initiatives</b>Planners and city authorities improving efficiency across many buildings.</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- Floor 4 · competitors -->
+    <section class="fr" id="competitors" data-name="Floor 4 · Competitors" data-floor="4">
+      <p class="fr-label">Floor 4 · The view next door · Competitor analysis</p>
+      <div class="fr-body hv-f">
+        <div class="head"><p class="eyebrow">The neighbours</p><h2>Three big buildings next door</h2>
+          <p class="lede">Established players already offer smart building systems. Their weak spots show where HiveBuilds can stand out.</p></div>
+        <div class="nb">
+          <article class="nb-b"><div class="nb-roof" aria-hidden="true"></div><h3>Johnson Controls</h3><p class="nb-s"><b>Strengths</b>Global presence and a wide range of smart building and energy management solutions. Experience across many industries and building types.</p><p class="nb-w"><b>Weak spots</b>Some customers find their solutions complex and costly to implement. Less focus on personalized occupant experiences.</p></article>
+          <article class="nb-b"><div class="nb-roof" aria-hidden="true"></div><h3>Siemens Smart Infrastructure</h3><p class="nb-s"><b>Strengths</b>Comprehensive smart building solutions focused on energy efficiency and sustainability, for buildings of every size.</p><p class="nb-w"><b>Weak spots</b>Implementation timelines can vary with project scope. Some customers want more user-friendly building management interfaces.</p></article>
+          <article class="nb-b"><div class="nb-roof" aria-hidden="true"></div><h3>Schneider Electric</h3><p class="nb-s"><b>Strengths</b>Strong on energy management and sustainability, with a wide range of products and services and eco-friendly solutions.</p><p class="nb-w"><b>Weak spots</b>Some customers want more customizable solutions. Integration with third-party devices may need extra support.</p></article>
+        </div>
+        <p class="nb-gap"><b>The gap HiveBuilds aims for:</b> simpler, more personal and easier to integrate, for the occupant as much as the manager.</p>
+        <p class="dy-note">Simplified from my competitor research for this project. These products may have changed since.</p>
+      </div>
+    </section>
+
+    <!-- Floor 5 · process and journey -->
+    <section class="fr" id="process" data-name="Floor 5 · Process &amp; journey" data-floor="5">
+      <p class="fr-label">Floor 5 · Project room · Design process and journey map</p>
+      <div class="fr-body hv-f">
+        <div class="head"><p class="eyebrow">How it was designed</p><h2>Discover, define, ideate, design</h2></div>
+        <ol class="proc">
+          <li><b>Discover</b>Research into the industry, user behaviour and new technology, plus interviews with building managers, occupants and stakeholders to find pain points and needs.</li>
+          <li><b>Define</b>Clear objectives and key performance indicators, and a design brief setting out the platform’s goals, audience and outcomes.</li>
+          <li><b>Ideate</b>Brainstorming many ideas and concepts for energy efficiency, comfort and automation, with rapid prototyping to explore them.</li>
+          <li><b>Design</b>Turning ideas into wireframes, user flows and interactive prototypes, and checking feasibility with engineers and developers.</li>
+        </ol>
+        <h3 class="sub">Emma’s journey with HiveBuilds</h3>
+        <div class="jr">
+          <div class="jr-stops" role="tablist" aria-label="Journey stage">
+            <button role="tab" aria-selected="true" data-s="0">Discover</button><button role="tab" aria-selected="false" tabindex="-1" data-s="1">Define</button><button role="tab" aria-selected="false" tabindex="-1" data-s="2">Ideate</button><button role="tab" aria-selected="false" tabindex="-1" data-s="3">Design</button><button role="tab" aria-selected="false" tabindex="-1" data-s="4">Use</button><button role="tab" aria-selected="false" tabindex="-1" data-s="5">Reflect</button>
+          </div>
+          <div class="jr-cards">
+            <div class="jr-c" data-s="0"><dl><div><dt>Does</dt><dd>Researches smart building management solutions, and explores the HiveBuilds website and platform</dd></div><div><dt>Where</dt><dd>Online research, industry publications, the HiveBuilds website</dd></div><div><dt>Feels</dt><dd>Curious, excited, intrigued</dd></div><div><dt>Wants</dt><dd>To explore her options and learn what HiveBuilds can do</dd></div></dl></div>
+            <div class="jr-c" data-s="1" hidden><dl><div><dt>Does</dt><dd>Identifies the pain points in her current building management, and sets objectives for improving operations</dd></div><div><dt>Where</dt><dd>Self-reflection, goal-setting</dd></div><div><dt>Feels</dt><dd>Frustrated, overwhelmed, then determined</dd></div><div><dt>Wants</dt><dd>To understand what needs improving, and targets for efficiency and savings</dd></div></dl></div>
+            <div class="jr-c" data-s="2" hidden><dl><div><dt>Does</dt><dd>Explores HiveBuilds’ features and benefits, and considers integrating it with her existing systems</dd></div><div><dt>Where</dt><dd>The HiveBuilds platform and integration documentation</dd></div><div><dt>Feels</dt><dd>Interested, curious, excited</dd></div><div><dt>Wants</dt><dd>To find the right features and check compatibility with her setup</dd></div></dl></div>
+            <div class="jr-c" data-s="3" hidden><dl><div><dt>Does</dt><dd>Signs up, customizes her dashboard and preferences, and connects her smart devices and systems</dd></div><div><dt>Where</dt><dd>Registration, settings and the integration interface</dd></div><div><dt>Feels</dt><dd>Anticipation, control, accomplishment</dd></div><div><dt>Wants</dt><dd>To get onboarded, personalize the platform and automate her building</dd></div></dl></div>
+            <div class="jr-c" data-s="4" hidden><dl><div><dt>Does</dt><dd>Monitors performance and analytics, manages maintenance tasks and service requests, and talks to tenants</dd></div><div><dt>Where</dt><dd>The dashboard, analytics, maintenance module and tenant communication tools</dd></div><div><dt>Feels</dt><dd>Satisfied, confident, efficient, organized</dd></div><div><dt>Wants</dt><dd>Data-driven decisions, smoother maintenance and better tenant relationships</dd></div></dl></div>
+            <div class="jr-c" data-s="5" hidden><dl><div><dt>Does</dt><dd>Reviews performance and improvements, gathers feedback from tenants and team, and plans what’s next</dd></div><div><dt>Where</dt><dd>HiveBuilds reports and analytics, tenant feedback, strategy sessions</dd></div><div><dt>Feels</dt><dd>Satisfied, insightful, visionary</dd></div><div><dt>Wants</dt><dd>To measure the impact, find further improvements and set long-term goals</dd></div></dl></div>
+          </div>
+          <svg class="jr-mood" viewBox="0 0 600 70" preserveAspectRatio="none" aria-hidden="true"><path d="M0 30 L120 26 L240 52 L360 24 L480 14 L600 10"/></svg>
+          <p class="jr-n">The line traces how Emma feels at each stage, read from the emotions in her journey map: a dip at “Define”, then rising.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Floor 6 · business challenges -->
+    <section class="fr" id="challenges" data-name="Floor 6 · Business challenges" data-floor="6">
+      <p class="fr-label">Floor 6 · Boardroom · Business challenges</p>
+      <div class="fr-body hv-f">
+        <div class="head"><p class="eyebrow">The boardroom whiteboard</p><h2>Ten things that could stop it</h2>
+          <p class="lede">A good product still has to win in the market. These were the business risks the design had to keep in mind.</p></div>
+        <ol class="wb">
+          <li><b>Market competition</b>Stand out with unique features, a better experience and clear value.</li>
+          <li><b>Adoption and awareness</b>Build awareness and convince people to switch from what they use today.</li>
+          <li><b>Integration</b>Work with existing building infrastructure and many devices.</li>
+          <li><b>Data security and privacy</b>Protect sensitive data so managers and occupants can trust the platform.</li>
+          <li><b>Scalability</b>Handle more buildings, data and users without losing performance.</li>
+          <li><b>Support and training</b>Help managers and users get the most out of it.</li>
+          <li><b>Regulatory compliance</b>Meet the rules on data privacy, energy efficiency and safety.</li>
+          <li><b>Showing return on investment</b>Prove the savings, efficiency and comfort it brings.</li>
+          <li><b>Market penetration</b>Plan expansion into new regions and adapt to each market.</li>
+          <li><b>Continuous innovation</b>Keep improving and adding features as technology moves.</li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- Floor 7 · solution and features -->
+    <section class="fr" id="solution" data-name="Floor 7 · Solution &amp; features" data-floor="7">
+      <p class="fr-label">Floor 7 · Control room · Features and functions</p>
+      <div class="fr-body hv-f hv-dark">
+        <div class="head"><p class="eyebrow">The solution</p><h2>One control room for the whole building</h2>
+          <p class="lede">HiveBuilds brings twelve modules together. Switch a module on to see what it does.</p></div>
+        <div class="ctl">
+          <button type="button" class="mod" aria-pressed="false"><span class="ic">⚡</span><b>Energy monitoring</b><span class="d">Real-time tracking across building systems, data to find savings, and recommendations to cut utility costs.</span></button>
+          <button type="button" class="mod" aria-pressed="false"><span class="ic">👥</span><b>Occupancy management</b><span class="d">Occupancy detection that adjusts lighting and HVAC, smart zoning, and history to analyze how space is used.</span></button>
+          <button type="button" class="mod" aria-pressed="false"><span class="ic">🔧</span><b>Maintenance and assets</b><span class="d">Scheduled task tracking, predictive alerts based on equipment health, and asset inventory.</span></button>
+          <button type="button" class="mod" aria-pressed="false"><span class="ic">🔒</span><b>Security and access</b><span class="d">Keyless entry, video surveillance integration and emergency lockdown.</span></button>
+          <button type="button" class="mod" aria-pressed="false"><span class="ic">🌿</span><b>Indoor air quality</b><span class="d">Real-time air quality monitoring, alerts for issues and potential health risks, and history.</span></button>
+          <button type="button" class="mod" aria-pressed="false"><span class="ic">💡</span><b>Smart lighting</b><span class="d">Dimming and scheduling, zones and groups for efficient control, and daylight harvesting.</span></button>
+          <button type="button" class="mod" aria-pressed="false"><span class="ic">💬</span><b>Tenant services</b><span class="d">A tenant portal for requests and communication, announcements, and online payments and utility management.</span></button>
+          <button type="button" class="mod" aria-pressed="false"><span class="ic">📊</span><b>Analytics and reporting</b><span class="d">Customizable reports on energy, occupancy and maintenance, with visuals for better decisions.</span></button>
+          <button type="button" class="mod" aria-pressed="false"><span class="ic">📡</span><b>IoT and smart devices</b><span class="d">Integration with many IoT devices, two-way communication for remote control, and room to grow.</span></button>
+          <button type="button" class="mod" aria-pressed="false"><span class="ic">👆</span><b>Easy interface</b><span class="d">Intuitive dashboards for quick access, customization to individual preferences, and mobile access on the go.</span></button>
+          <button type="button" class="mod" aria-pressed="false"><span class="ic">💾</span><b>Backup and restore</b><span class="d">Regular automated backups and secure cloud storage for data security.</span></button>
+          <button type="button" class="mod" aria-pressed="false"><span class="ic">🚨</span><b>Emergency lighting and alerts</b><span class="d">Emergency lighting for safe evacuation, and real-time alerts for emergencies, fire alarms and security breaches.</span></button>
+        </div>
+        <p class="ctl-c" aria-live="polite"><b>0 of 12</b> modules on</p>
+      </div>
+    </section>
+
+    <!-- Floor 8 · user flow -->
+    <section class="fr" id="flow" data-name="Floor 8 · User flow" data-floor="8">
+      <p class="fr-label">Floor 8 · Building directory · User flow</p>
+      <div class="fr-body hv-f">
+        <div class="head"><p class="eyebrow">How you get around</p><h2>The building directory</h2>
+          <p class="lede">From the front door to every module. New managers sign up, set up the building, connect devices and invite the team. Then the home screen leads everywhere.</p></div>
+        <ol class="on-path">
+          <li>Log in</li><li>Sign up</li><li>Set up the building</li><li>Connect smart devices</li><li>Invite team members</li><li class="home">Home screen</li>
+        </ol>
+        <div class="dir" role="list">
+          <p role="listitem"><b>Overview</b><span>Home</span></p>
+          <p role="listitem"><b>Energy monitoring</b><span>Energy</span></p>
+          <p role="listitem"><b>Occupancy management</b><span>Space</span></p>
+          <p role="listitem"><b>Maintenance management</b><span>Service</span></p>
+          <p role="listitem"><b>Security and access control</b><span>Safety</span></p>
+          <p role="listitem"><b>Indoor air quality</b><span>Comfort</span></p>
+          <p role="listitem"><b>Smart lighting control</b><span>Comfort</span></p>
+          <p role="listitem"><b>Tenant services</b><span>People</span></p>
+          <p role="listitem"><b>Analytics and reporting</b><span>Data</span></p>
+          <p role="listitem"><b>IoT and smart devices</b><span>Devices</span></p>
+          <p role="listitem"><b>Settings</b><span>You</span></p>
+          <p role="listitem"><b>Help and support</b><span>You</span></p>
+          <p role="listitem"><b>Profile</b><span>You</span></p>
+          <p role="listitem"><b>Log out</b><span>Exit</span></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Floor 9 · the show floor: seven screens, each tied to a fault it fixes -->
+    <section class="fr" id="screens" data-name="Floor 9 · Screens" data-floor="9">
+      <p class="fr-label">Floor 9 · Show floor · Final screens</p>
+      <div class="fr-body hv-f hv-dark">
+        <div class="head"><p class="eyebrow">The interface</p><h2>The show floor</h2>
+          <p class="lede">Seven screens, each one answering a fault from the panel downstairs. Point at a note to find it on the screen.</p></div>
+        <figure class="scr scr-big">
+          <figcaption class="scr-h">Home · Dashboard</figcaption>
+          <div class="scr-i"><img src="assets/hive/dashboard.webp" width="1600" height="902" alt="HiveBuilds dashboard: building information, indoor air quality, energy use and the security status of every door." loading="lazy" decoding="async"><span class="pin" style="--x:20.2%;--y:15.9%" data-n="1">1</span><span class="pin" style="--x:56.6%;--y:15.9%" data-n="2">2</span><span class="pin" style="--x:20.2%;--y:46.3%" data-n="3">3</span><span class="pin" style="--x:56.6%;--y:46.5%" data-n="4">4</span><span class="pin" style="--x:16%;--y:34%" data-n="5">5</span></div>
+          <ol class="scr-n"><li data-n="1"><b>The building, in one card</b><span>Name, type, floors and how full it is right now.</span><em>Fixes · No real-time insights</em></li><li data-n="2"><b>Air quality at a glance</b><span>Air index, temperature and humidity on three gauges.</span><em>Fixes · Limited occupant comfort</em></li><li data-n="3"><b>This month’s energy</b><span>Current and daily use, compared month by month.</span><em>Fixes · Energy inefficiency</em></li><li data-n="4"><b>Every door, every lock</b><span>Security status and door locks, switched from one place.</span><em>Fixes · Security and access</em></li><li data-n="5"><b>Every module, one click away</b><span>The whole building in one sidebar instead of separate apps.</span><em>Fixes · Too many disconnected devices</em></li></ol>
+        </figure>
+        <figure class="scr">
+          <figcaption class="scr-h">Energy monitoring</figcaption>
+          <div class="scr-i"><img src="assets/hive/energy.webp" width="1400" height="658" alt="HiveBuilds energy monitoring: live consumption, a breakdown by system, smart lighting schedules and automation switches." loading="lazy" decoding="async"><span class="pin" style="--x:2.8%;--y:6.5%" data-n="1">1</span><span class="pin" style="--x:46.7%;--y:6.5%" data-n="2">2</span><span class="pin" style="--x:2.8%;--y:50.6%" data-n="3">3</span><span class="pin" style="--x:55.8%;--y:51.9%" data-n="4">4</span></div>
+          <ol class="scr-n"><li data-n="1"><b>Live consumption</b><span>What the building is drawing from the grid, hour by hour.</span><em>Fixes · No real-time insights</em></li><li data-n="2"><b>Where it goes</b><span>Water pumps, elevators, cameras, lighting and HVAC, each on its own line.</span><em>Fixes · Energy inefficiency</em></li><li data-n="3"><b>Lights on a schedule</b><span>Lobby lights run only for the hours and days they’re needed.</span><em>Fixes · Energy inefficiency</em></li><li data-n="4"><b>Automations, one switch each</b><span>Occupancy-based automation, load shifting and energy alerts.</span><em>Fixes · Energy inefficiency</em></li></ol>
+        </figure>
+        <figure class="scr">
+          <figcaption class="scr-h">Occupancy management</figcaption>
+          <div class="scr-i"><img src="assets/hive/occupancy.webp" width="1400" height="760" alt="HiveBuilds occupancy management: current, maximum and average occupancy, a yearly chart and heat maps of three zones." loading="lazy" decoding="async"><span class="pin" style="--x:2.8%;--y:5.8%" data-n="1">1</span><span class="pin" style="--x:51%;--y:5.8%" data-n="2">2</span><span class="pin" style="--x:2.8%;--y:51.7%" data-n="3">3</span></div>
+          <ol class="scr-n"><li data-n="1"><b>How full, right now</b><span>Current occupancy against capacity and the average.</span><em>Fixes · Wasted space</em></li><li data-n="2"><b>The year’s pattern</b><span>Busy and quiet months, so space can be planned ahead.</span><em>Fixes · Wasted space</em></li><li data-n="3"><b>Heat maps by zone</b><span>Busy and empty areas of the lobby, parking lot and entrance at a glance.</span><em>Fixes · Wasted space</em></li></ol>
+        </figure>
+        <figure class="scr">
+          <figcaption class="scr-h">Maintenance management</figcaption>
+          <div class="scr-i"><img src="assets/hive/maintenance.webp" width="1400" height="743" alt="HiveBuilds maintenance management: open, pending and completed requests, average response time, reports and a list of requests." loading="lazy" decoding="async"><span class="pin" style="--x:2.8%;--y:5.7%" data-n="1">1</span><span class="pin" style="--x:61.6%;--y:5.7%" data-n="2">2</span><span class="pin" style="--x:2.9%;--y:49.6%" data-n="3">3</span></div>
+          <ol class="scr-n"><li data-n="1"><b>The workload in four numbers</b><span>Open requests, pending and completed tasks, and average response time.</span><em>Fixes · Ineffective maintenance</em></li><li data-n="2"><b>Reports in one click</b><span>Completed tasks and the full maintenance history.</span><em>Fixes · No real-time insights</em></li><li data-n="3"><b>Every request, owned</b><span>Priority, status, category and who it’s assigned to.</span><em>Fixes · Ineffective maintenance</em></li></ol>
+        </figure>
+        <figure class="scr scr-on">
+          <figcaption class="scr-h">Getting started · three steps</figcaption>
+          <ol class="on-st">
+            <li><img src="assets/hive/on-setup.webp" width="520" height="795" alt="Building setup: building name, address, type of building and total floors." loading="lazy" decoding="async"><b>1 · Set up the building</b><span>Name, address, type and floors.</span></li>
+            <li><img src="assets/hive/on-devices.webp" width="520" height="795" alt="Connecting smart devices: check compatibility, choose devices and follow the setup steps." loading="lazy" decoding="async"><b>2 · Connect smart devices</b><span>Check they’re compatible, pick them, set them up.</span></li>
+            <li><img src="assets/hive/on-invite.webp" width="520" height="795" alt="Invite team members by email." loading="lazy" decoding="async"><b>3 · Invite the team</b><span>Add people by email to manage the building together.</span></li>
+          </ol>
+          <p class="on-fx"><em>Fixes · Too many disconnected devices</em> Every device joins one platform before the first login, and the honeycomb dots show how far along you are.</p>
+        </figure>
+        <p class="fit-a"><a class="hv-btn" href="https://www.behance.net/gallery/176581725/HiveBuilds" target="_blank" rel="noopener">See all the screens on Behance ↗</a></p>
+      </div>
+    </section>
+
+    <!-- Roof · thank you: dusk on the roof, and the visitor's name in lights -->
+    <section class="fr" id="roof" data-name="Roof · Thank you" data-floor="R">
+      <p class="fr-label">Roof · Thank you</p>
+      <div class="fr-body hv-roof">
+        <div class="rf-t"><p class="hv-k">You made it to the roof</p><h2>Thanks for the ride up<span data-guest></span></h2>
+          <p class="lede">HiveBuilds is about making buildings smarter for everyone inside them. If that sounds like a problem you’re working on, let’s talk.</p>
+          <p class="rf-a"><a class="hv-btn" href="index.html#contact">Let’s talk</a><a class="hv-btn soft" href="index.html#portfolio">More projects</a><a class="hv-btn soft" href="#lobby">Back down to the lobby ↓</a></p>
+          <form class="rf-name" autocomplete="off">
+            <label for="rf-n"><span class="rf-q">Put your name in lights:</span></label>
+            <span class="rf-row"><input id="rf-n" name="n" maxlength="16" placeholder="Your first name" spellcheck="false"><button type="submit" class="rf-go">Light it up</button></span>
+            <small>It stays in your browser. Nothing is sent anywhere.</small>
+          </form>
+        </div>
+        <div class="rf-scene">
+          <div class="rf-sign" role="img" aria-label="Thanks for visiting"><p class="rf-l1"></p><p class="rf-l2"></p></div>
+          <i class="rf-legs" aria-hidden="true"></i>
+          <svg class="rf-s" viewBox="0 0 600 120" aria-hidden="true"><path class="rf-ledge" d="M0 112h600"/><g class="rf-plants"><path d="M60 112c0-40 10-60 30-70M90 112c0-30-14-50-34-56M120 112c0-36 16-58 36-66"/></g><g class="rf-panels"><path d="M240 108l40-50h120l-40 50zM300 108l20-25M340 108l20-25"/></g><g class="rf-hive"><path d="M480 42h40l20 30-20 30h-40l-20-30z"/><path d="M490 62h20M486 77h28M490 92h20"/></g><g class="rf-bee"><ellipse cx="560" cy="20" rx="9" ry="6"/><path d="M556 14c-4-8 2-12 6-6M562 14c2-8 8-6 6 2"/></g></svg>
+        </div>
+      </div>
+    </section>
+
+  
+    <!-- what's next: a small teaser for the next case study (not a frame, so the page's own trackers don't count it) -->
+    <aside class="next-cs" style="--nc:#ecd8c4" aria-labelledby="next-cs-h">
+      <p class="nc-k">Next case study <span>· 4 of 4</span></p>
+      <a class="nc-card" href="cyber.html">
+        <span class="nc-img"><img src="assets/cyber.webp" width="1015" height="617" alt="" loading="lazy" decoding="async"></span>
+        <span class="nc-t"><small>Web app · Construction</small><b id="next-cs-h">Cyberstruct</b><span>Construction project management with real-time updates and team messaging on site and off.</span><em class="nc-go">View case study <i aria-hidden="true">→</i></em></span>
+      </a>
+    </aside>
+    <p class="pv-foot" style="margin:40px auto 28px;padding:0 20px;text-align:center;font:500 calc(13px * var(--ts, 1))/1.5 Chivo,system-ui,sans-serif;opacity:.75"><a href="privacy.html" style="color:inherit;text-underline-offset:3px">Privacy &amp; terms</a> · No cookies, no tracking<br><a href="https://open-meteo.com/" target="_blank" rel="noopener" style="color:inherit;text-underline-offset:3px">Weather data by Open-Meteo.com</a></p>
+</main>
+</div>
+
+<!-- the elevator panel: which floor you're on, and the lights the empty floors aren't using -->
+<aside class="lift" aria-label="Elevator">
+  <p class="lift-h">Elevator</p>
+  <ol class="lift-f"></ol>
+  <div class="lift-e"><p class="lift-n"><b class="lift-pct">0%</b> energy saved</p><p class="lift-s"><span class="lift-on">1</span> of <span class="lift-all">11</span> floors lit</p><p class="lift-x">A playful demo of occupancy lighting, not real data.</p></div>
+</aside>
+
+<script>
+  // the French words are only downloaded when they are needed; if they fail to arrive, the page stays English
+  if (document.documentElement.lang === 'fr-CA') {
+    // if the French can't load, show the English
+    addEventListener('error', function (e) { if (e.target.id === 'fr-js') { document.documentElement.lang = 'en'; document.documentElement.classList.remove('fr-wait'); } }, true);
+    document.write('<script id="fr-js" src="fr-hive.js?v=dd46f72d"><\/script>');
+  }
+</script>
+<script src="case.js?v=0ff4d2ca" defer></script>
+<script src="hive.js?v=e141fd82" defer></script>
+<script>window.MINI_PAGE = {"outfit": "hive", "sel": ".cs-canvas > .fr", "lines": {"lobby": "Going <b>up</b>? 🛗", "problem": "Fix the <b>faults</b> 🔧", "people": "Meet <b>Emma</b> and <b>Mark</b>", "needs": "Open a <b>cell</b> 🐝", "competitors": "The <b>neighbours</b>", "process": "Emma’s <b>journey</b>", "challenges": "The <b>boardroom</b>", "solution": "Switch it <b>on</b> ⚡", "flow": "The <b>directory</b>", "screens": "The <b>show floor</b> ✨", "roof": "You made it! 🐝"}, "about": {"lobby": "The lobby of the HiveBuilds case study. Each scroll takes you up a floor.", "problem": "The building’s fault panel: seven problems, and the part of HiveBuilds that fixes each.", "people": "Emma runs the building, Mark works in it.", "needs": "What managers and occupants need, and who the platform is for.", "competitors": "Johnson Controls, Siemens and Schneider Electric, and the gap they leave.", "process": "The design process and Emma’s journey, stage by stage.", "challenges": "The business risks the design had to keep in mind.", "solution": "Twelve modules in one control room.", "flow": "How people move through the platform.", "screens": "Seven final screens, each tied to the fault it fixes.", "roof": "Thanks for reading."}, "emoji": "🐝"};</script>
+<script src="mini.js?v=41" defer></script>
+<script src="lang.js?v=96faf408" defer></script>
+<script src="read.js?v=a5ffad8c" data-page="hive" defer></script>
+</body>
+</html>

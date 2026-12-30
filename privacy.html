@@ -1,0 +1,365 @@
+<!doctype html><html lang="en"><meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-yw0C5SJBR4NyEAsAhri6Kk0gQnTLzdyRc4I3pGwu7Ec=' 'sha256-ds5iExs5JgEArWBojZELVWlPsxZLsg9RugFL9nBHV0k=' 'sha256-oSXj/oJ6nyh/sURuLCByuzD6eqEUIWlEJHmAUUDotAA=' 'sha256-YyMDlyRvQFQS1RcsyHM6cysIUXIDDjQMBkd+awpqIcI='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self' https://api.open-meteo.com; object-src 'none'; frame-src 'none'; base-uri 'self'; form-action 'self'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<script src="consent.js?v=7" data-ui="off"></script>
+<script src="tools.js?v=d238ca12"></script><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Privacy &amp; terms · Heramb Pradip Pawar</title>
+<meta name="description" content="How madheramb.com handles your privacy: no cookies, no tracking, and a plain list of everything the site keeps or sends.">
+<meta name="theme-color" content="#202124">
+<link rel="icon" href="assets/logo.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<link rel="canonical" href="https://madheramb.com/privacy.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Heramb Pradip Pawar">
+<meta property="og:url" content="https://madheramb.com/privacy.html">
+<meta property="og:title" content="Privacy &amp; terms · Heramb Pradip Pawar">
+<meta property="og:description" content="No cookies, no tracking. A plain list of everything madheramb.com keeps or sends.">
+<meta property="og:image" content="https://madheramb.com/assets/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Heramb Pradip Pawar, UI/UX &amp; product designer: a Figma-style frame with his name, avatar and sticky-note stats">
+<meta name="twitter:card" content="summary_large_image">
+<script>
+  // English unless the visitor picked French (the EN / FR button, or a link ending in ?lang=fr).
+  (function () {
+    var h = document.documentElement, q = (/[?&]lang=(en|fr)\b/.exec(location.search) || [])[1], l = q;
+    try { if (q) localStorage.setItem('hp-lang', q); else l = localStorage.getItem('hp-lang'); } catch (e) {}
+    if (l !== 'fr') return;
+    h.lang = 'fr-CA'; h.classList.add('fr-wait');                       // hidden for a blink, so English never flashes first
+    setTimeout(function () { h.classList.remove('fr-wait'); }, 4000);   // never leave the page hidden
+  })();
+</script>
+<link rel="preload" href="assets/fonts/chivo-f646831682.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/chivo-mono-189d744da7.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/fonts/fonts-privacy.css">
+<link rel="stylesheet" href="scrollbar.css?v=1f8aa0d9">
+<style>
+:root{--paper:#f3f2ed;--ink:#121418;--pop:#ff8a65;--sun:#ffc857;--violet:#9747ff;--blue:#0d99ff;--mute:#5b5f66;--line:#1214181f}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:400 calc(17px * var(--ts, 1))/1.6 Chivo,system-ui,sans-serif}
+a{color:inherit;text-decoration-color:var(--pop);text-decoration-thickness:2px;text-underline-offset:3px}
+.top{display:flex;justify-content:space-between;align-items:center;max-width:1120px;margin:0 auto;padding:22px 32px}
+.top img{width:40px;height:40px}.top a.back{font:700 calc(14px * var(--ts, 1)) Chivo;text-decoration:none;padding:9px 16px;border:2px solid var(--ink);border-radius:99px}
+.wrap{max-width:1120px;margin:0 auto;padding:0 32px 80px}
+.hero{display:grid;grid-template-columns:1.25fr 1fr;gap:48px;align-items:end;padding:36px 0 40px;border-bottom:2px solid var(--ink)}
+.kick{margin:0 0 10px;font:700 26px Caveat,cursive;color:#d2573a}
+h1{margin:0;font:800 clamp(48px,7vw,92px)/.95 Chivo;letter-spacing:-.035em}
+.lede{margin:18px 0 0;font-size:calc(20px * var(--ts, 1));max-width:34ch}
+.upd{margin:14px 0 0;font:500 calc(13px * var(--ts, 1)) "Chivo Mono",monospace;color:var(--mute)}
+.facts{display:grid;gap:10px;margin:0;padding:0;list-style:none}
+.facts li{display:flex;gap:14px;align-items:center;padding:14px 18px;border:2px solid var(--ink);border-radius:16px;background:#fff;font:700 calc(18px * var(--ts, 1))/1.3 Chivo}
+.facts li span{flex:none;display:grid;place-items:center;width:38px;height:38px;border-radius:50%;font-size:calc(19px * var(--ts, 1))}
+.facts li:nth-child(1) span{background:var(--sun)}.facts li:nth-child(2) span{background:#bfe3ff}.facts li:nth-child(3) span{background:#ffd2c4}
+.facts small{display:block;font:400 calc(14px * var(--ts, 1))/1.4 Chivo;color:var(--mute)}
+.toc{display:flex;flex-wrap:wrap;gap:8px;margin:26px 0 0;padding:0;list-style:none}
+.toc a{display:block;padding:7px 14px;border-radius:99px;background:#fff;border:1.5px solid var(--line);font:600 calc(14px * var(--ts, 1)) Chivo;text-decoration:none}
+section{display:grid;grid-template-columns:260px minmax(0,1fr);gap:40px;padding:44px 0;border-bottom:1.5px solid var(--line)}
+section h2{margin:0;font:800 30px/1.1 Chivo;letter-spacing:-.02em}
+section h2 i{display:block;margin-top:6px;font:700 calc(22px * var(--ts, 1)) Caveat,cursive;font-style:normal;color:#d2573a;letter-spacing:0}
+section p{margin:0 0 14px;max-width:62ch}
+.flow{display:grid;grid-template-columns:1fr auto 1fr auto 1fr;gap:12px;align-items:center;margin:6px 0 18px}
+.flow div{padding:14px;border:2px solid var(--ink);border-radius:14px;background:#fff;font:700 calc(15px * var(--ts, 1))/1.3 Chivo;text-align:center}
+.flow div small{display:block;font:400 calc(13px * var(--ts, 1))/1.35 Chivo;color:var(--mute);margin-top:4px}.flow b{font:700 30px Caveat;color:#d2573a}
+.who{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:0;padding:0;list-style:none}
+.who li{padding:16px 18px;border-radius:14px;background:#fff;border:1.5px solid var(--line);font-size:calc(15px * var(--ts, 1));line-height:1.5}
+.who b{display:block;font-size:calc(17px * var(--ts, 1));margin-bottom:2px}.who em{font-style:normal;font:600 calc(12px * var(--ts, 1)) "Chivo Mono";color:var(--mute)}
+.who li.gone{background:transparent;border-style:dashed}.who li.gone b{text-decoration:line-through;text-decoration-color:#d2573a;text-decoration-thickness:2.5px}
+table{width:100%;border-collapse:collapse;font-size:calc(15px * var(--ts, 1));background:#fff;border:2px solid var(--ink);border-radius:14px;overflow:hidden}
+th,td{text-align:left;padding:10px 14px;border-bottom:1px solid var(--line);vertical-align:top}th{font:700 calc(12px * var(--ts, 1)) "Chivo Mono";text-transform:uppercase;letter-spacing:.06em;background:var(--ink);color:var(--paper)}
+td code{font:600 calc(12.5px * var(--ts, 1)) "Chivo Mono";background:#f3f2ed;padding:2px 6px;border-radius:5px;white-space:nowrap}
+td.k{white-space:nowrap}.pill{display:inline-block;white-space:nowrap;padding:1px 8px;border-radius:99px;font:700 calc(11.5px * var(--ts, 1)) Chivo}.pill.t{background:#bfe3ff}.pill.s{background:#ffe7a8}
+.forget{display:grid;grid-template-columns:auto 1fr auto;gap:22px;align-items:center;margin-top:20px;padding:20px 24px;border-radius:18px;background:var(--ink);color:var(--paper)}
+.forget img{width:84px;height:auto;margin:-30px 0 -20px}.forget p{margin:0;font-size:calc(15.5px * var(--ts, 1))}.forget p b{display:block;font-size:calc(19px * var(--ts, 1))}
+.forget button{font:800 calc(16px * var(--ts, 1)) Chivo;padding:14px 22px;border:0;border-radius:99px;background:var(--pop);color:var(--ink);cursor:pointer;white-space:nowrap}
+.forget small{display:block;margin-top:4px;font:500 calc(12.5px * var(--ts, 1)) "Chivo Mono";color:#f3f2edaa}
+.rights{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:4px 0 16px;padding:0;list-style:none}
+.rights li{padding:16px;border-radius:14px;background:#fff;border:1.5px solid var(--line);font-size:calc(15px * var(--ts, 1))}.rights b{display:block;font-size:calc(17px * var(--ts, 1))}
+.terms{counter-reset:t;margin:0;padding:0;list-style:none;display:grid;gap:12px}
+.terms li{counter-increment:t;position:relative;padding-left:54px;font-size:calc(16px * var(--ts, 1))}.terms li::before{content:counter(t,decimal-leading-zero);position:absolute;left:0;top:-2px;font:800 26px Chivo;color:#d2573a}
+.terms b{display:block}
+.mail{display:inline-block;margin-top:6px;padding:12px 20px;border:2px solid var(--ink);border-radius:99px;background:var(--sun);font:800 calc(16px * var(--ts, 1)) Chivo;text-decoration:none}
+footer{max-width:1120px;margin:0 auto;padding:0 32px 40px;font:500 calc(13px * var(--ts, 1)) "Chivo Mono";color:var(--mute)}
+@media (max-width:760px){.top,.wrap,footer{padding-left:20px;padding-right:20px}.hero{grid-template-columns:1fr;gap:26px;padding-top:14px}.lede{font-size:calc(18px * var(--ts, 1))}
+section{grid-template-columns:1fr;gap:16px;padding:34px 0}.flow{grid-template-columns:1fr}.flow b{justify-self:center;rotate:90deg;line-height:.6}
+.who,.rights{grid-template-columns:1fr}.forget{grid-template-columns:1fr;text-align:left}.forget img{display:none}
+table,thead,tbody,tr,td{display:block}thead{display:none}tr{padding:10px 14px;border-bottom:1px solid var(--line)}td{padding:2px 0;border:0}}
+.skip{position:absolute;left:12px;top:-60px;padding:10px 16px;border-radius:10px;background:var(--ink);color:var(--paper);font:700 calc(14px * var(--ts, 1)) Chivo;z-index:9}.skip:focus{top:12px}
+:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
+.forget button:hover{background:#ffa587}.forget button:disabled{background:#9fe3c2;color:#121418!important;cursor:default}
+.who li.gone b{color:var(--mute)}
+@media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+
+:root{--bg:#202124;--bg2:#292a2d;--bg3:#35363a;--ln:#3c4043;--tx:#e8eaed;--mu:#9aa0a6;--key:#f28b82;--str:#81c995;--num:#8ab4f8;--tag:#c58af9;--warn:#fdd663}
+body{background:var(--bg);color:var(--tx)}a{color:var(--num);text-decoration-color:#8ab4f866}
+.skip{background:var(--num);color:var(--bg)}
+.top img{filter:invert(1) brightness(1.4)}.top a.back{border:1px solid var(--ln);border-radius:4px;color:var(--tx);background:var(--bg2);font-family:"Chivo Mono"}
+
+
+
+
+.hero{border-bottom:1px solid var(--ln)}
+.kick{font:500 calc(13px * var(--ts, 1)) "Chivo Mono";color:var(--mu)}.kick b{color:var(--tx);font-weight:600}
+h1{font-family:"Chivo Mono";font-weight:700;letter-spacing:-.05em}.tg{display:block;font:500 calc(16px * var(--ts, 1)) "Chivo Mono";letter-spacing:0;color:var(--tag);margin:4px 0}
+.lede{color:#bdc1c6}.upd{color:var(--mu)}.upd::before{content:"// "}
+.toc a{background:var(--bg2);border:1px solid var(--ln);border-radius:4px;color:var(--tx);font:500 calc(13px * var(--ts, 1)) "Chivo Mono"}.toc a::before{content:"#";color:var(--tag);margin-right:4px}
+.facts{gap:0;border:1px solid var(--ln);border-radius:6px;overflow:hidden;background:var(--bg2)}
+.facts li{border:0;border-radius:0;border-top:1px solid var(--ln);background:transparent;padding:12px 14px;font:600 calc(15px * var(--ts, 1)) "Chivo Mono";color:var(--tx);gap:12px}
+.facts li.con-h{border-top:0;background:var(--bg3);padding:7px 12px;font:600 calc(12px * var(--ts, 1)) Chivo;color:var(--mu);gap:16px}.facts li.con-h em{font-style:normal;font-weight:400}
+.facts li .cn{width:auto;height:auto;border-radius:3px;padding:2px 7px;background:#81c99522!important;color:var(--str);font:700 calc(12px * var(--ts, 1)) "Chivo Mono"}
+.facts li:nth-child(4) .cn{background:#8ab4f822!important;color:var(--num)}
+.facts small{color:var(--mu);font-family:Chivo;font-weight:400}
+section{border-bottom:1px solid var(--ln)}
+section h2{font-family:"Chivo Mono";font-weight:700;letter-spacing:-.03em;color:var(--tx)}section h2 i{font:500 calc(13px * var(--ts, 1)) "Chivo Mono";color:var(--str);letter-spacing:0}section h2 i::before{content:"// "}
+section p{color:#bdc1c6}
+.flow div{background:var(--bg2);border:1px solid var(--ln);border-radius:6px;color:var(--tx);font-family:"Chivo Mono";font-size:calc(14px * var(--ts, 1))}.flow div small{color:var(--mu);font-family:Chivo}
+.flow b{font:600 calc(13px * var(--ts, 1)) "Chivo Mono";color:var(--warn)}
+.net-h{display:grid;grid-template-columns:1.3fr .6fr .7fr 2fr;padding:7px 14px;background:var(--bg3);border:1px solid var(--ln);border-bottom:0;border-radius:6px 6px 0 0;font:600 calc(12px * var(--ts, 1)) Chivo;color:var(--mu)}
+.who{grid-template-columns:1fr;gap:0;border:1px solid var(--ln);border-radius:0 0 6px 6px;overflow:hidden}
+.who li{display:grid;grid-template-columns:1.3fr .6fr .7fr 2fr;align-items:baseline;border:0;border-top:1px solid var(--ln);border-radius:0;background:var(--bg2);padding:10px 14px;font-size:calc(13.5px * var(--ts, 1));color:#bdc1c6}
+.who li:nth-child(even){background:#26272a}
+.who li b{grid-column:1;grid-row:1;font:600 calc(14px * var(--ts, 1)) "Chivo Mono";color:var(--tx);margin:0}
+.who li::before{content:attr(data-st);grid-column:2;grid-row:1;font:600 calc(13px * var(--ts, 1)) "Chivo Mono";color:var(--str)}
+.who li::after{content:attr(data-ty);grid-column:3;grid-row:1;font:500 calc(13px * var(--ts, 1)) "Chivo Mono";color:var(--mu)}
+.who li{grid-auto-flow:dense}.who li br{display:none}.who em{grid-column:4;font:500 calc(12px * var(--ts, 1)) "Chivo Mono";color:var(--mu);display:block}
+.who li.gone{background:#f28b8210;border:0;border-top:1px solid var(--ln)}.who li.gone::before{color:var(--key)}.who li.gone b{color:var(--mu);text-decoration-color:var(--key)}
+.pane-h{display:flex;align-items:center;gap:14px;padding:8px 14px;background:var(--bg3);border:1px solid var(--ln);border-bottom:0;border-radius:6px 6px 0 0;font:500 calc(12.5px * var(--ts, 1)) Chivo;color:var(--mu)}
+.pane-h b{color:var(--tx);font:600 calc(12.5px * var(--ts, 1)) "Chivo Mono"}.pane-h em{font-style:normal}.pane-h em:first-of-type{margin-left:auto;padding:2px 10px;border:1px solid var(--ln);border-radius:3px;background:var(--bg)}
+table{background:var(--bg2);border:1px solid var(--ln);border-radius:0 0 6px 6px;color:var(--tx);font-size:calc(14px * var(--ts, 1))}
+th{background:var(--bg3);color:var(--mu);font:600 calc(12px * var(--ts, 1)) Chivo;text-transform:none;letter-spacing:0;border-bottom:1px solid var(--ln)}
+td{border-color:var(--ln);border-right:1px solid var(--ln)}tr:nth-child(even) td{background:#26272a}
+td code{background:transparent;color:var(--key);padding:0;font-size:calc(13px * var(--ts, 1))}td.k{color:var(--mu)}
+.pill.s,.pill.t{background:transparent;padding:0;border-radius:0;font:500 calc(12.5px * var(--ts, 1)) "Chivo Mono";color:var(--num)}.pill.t{color:var(--warn)}
+.forget{background:var(--bg2);border:1px solid var(--ln);border-left:3px solid var(--key);border-radius:6px;color:var(--tx)}
+.forget p b{font-family:"Chivo Mono"}.forget button{background:var(--bg3);color:var(--tx);border:1px solid #5f6368;border-radius:4px;font:600 calc(14px * var(--ts, 1)) "Chivo Mono"}.forget button:hover{background:#f28b8230;border-color:var(--key)}
+.forget small{color:var(--mu)}
+.rights{grid-template-columns:1fr 1fr}.rights li{background:var(--bg2);border:1px solid var(--ln);border-radius:6px;color:#bdc1c6}.rights b{font:600 calc(15px * var(--ts, 1)) "Chivo Mono";color:var(--num)}.rights .pr{color:var(--mu)}
+.mail{background:transparent;border:1px solid var(--num);border-radius:4px;color:var(--num);font:600 calc(15px * var(--ts, 1)) "Chivo Mono"}
+.terms{counter-reset:t;background:var(--bg2);border:1px solid var(--ln);border-radius:6px;padding:14px 0;gap:6px;font-family:"Chivo Mono"}
+.terms li{padding:2px 18px 2px 60px;font-size:calc(13.5px * var(--ts, 1));color:var(--str)}.terms li::before{content:counter(t);left:0;width:40px;text-align:right;font:500 calc(13px * var(--ts, 1)) "Chivo Mono";color:#5f6368;top:3px}
+.terms li b{color:var(--tx);font-weight:600}.terms li b::before{content:"/* ";color:var(--mu)}.terms li b::after{content:" */";color:var(--mu)}
+footer{display:flex;flex-wrap:wrap;gap:6px 18px;border-top:1px solid var(--ln);padding-top:12px;color:var(--mu)}.sb{color:var(--str)}footer a{display:inline-block;padding:6px 0;color:var(--num)}
+:focus-visible{outline-color:var(--num)}
+@media (max-width:760px){
+.net-h{display:none}.who{border-radius:6px}.who li{grid-template-columns:1fr auto;gap:2px 10px}.who li::before{grid-column:2}.who li::after{grid-column:1;grid-row:2}.who em{grid-column:1/-1}
+.who li b{white-space:nowrap}.flow b{rotate:0deg;line-height:1.2}.flow b::after{content:'';}.pane-h em{display:none}.pane-h b{margin-left:auto}td{border-right:0}tr:nth-child(even) td{background:transparent}}
+th small{font-weight:400;color:#7d8187}.note-tab{margin:8px 0 0;font:500 calc(12.5px * var(--ts, 1)) "Chivo Mono";color:var(--mu)}
+.mine{margin-top:14px}
+.mine-b{font:600 calc(14px * var(--ts, 1)) "Chivo Mono",monospace;padding:10px 16px;border-radius:4px;border:1px solid var(--num);background:transparent;color:var(--num);cursor:pointer}
+.mine-b:hover{background:#8ab4f81a}.mine-b[aria-expanded="true"]{background:#8ab4f81a}
+.mine-p{margin-top:10px;padding:14px 16px;border:1px solid var(--ln);border-left:3px solid var(--num);border-radius:6px;background:var(--bg2)}
+.mine-h{margin:0 0 10px;font:600 calc(13px * var(--ts, 1)) "Chivo Mono";color:var(--tx)}.mine-h span{display:block;margin-top:2px;font-weight:400;color:var(--mu)}
+.mine-l{list-style:none;margin:0;padding:0;display:grid;gap:4px;font:500 calc(13px * var(--ts, 1))/1.5 "Chivo Mono"}
+.mine-l li{display:grid;grid-template-columns:150px 1fr;gap:12px}.mine-l b{color:var(--key);font-weight:500}.mine-l span{color:var(--str);word-break:break-word}
+.mine-l li.none{display:block;color:var(--mu);font-style:italic}
+@media (max-width:760px){.mine-l li{grid-template-columns:1fr;gap:0;padding:4px 0;border-top:1px solid var(--ln)}}
+.dot{display:inline-block;width:9px;height:9px;margin-right:8px;border-radius:50%;border:1.5px solid #5f6368;vertical-align:1px;flex:none}
+.dot.on{background:var(--str);border-color:var(--str);box-shadow:0 0 0 3px #81c99533}
+.pane-h .lg{margin-left:auto;display:flex;align-items:center;gap:4px 6px;flex-wrap:wrap;font:500 calc(12px * var(--ts, 1)) Chivo;color:var(--mu)}.pane-h .lg .dot{margin:0 2px 0 8px}
+tr.on td.k code{color:var(--str)}
+@media (max-width:900px){section{grid-template-columns:minmax(0,1fr);gap:16px}.pane-h{flex-wrap:wrap}.pane-h .lg{margin-left:0;width:100%}.pane-h .lg .dot:first-child{margin-left:0}}
+.opt{display:inline-block;margin-left:6px;padding:0 7px;border:1px solid #c58af966;border-radius:3px;font:500 calc(11.5px * var(--ts, 1))/1.6 "Chivo Mono";color:var(--tag);white-space:nowrap}
+.choice{display:grid;grid-template-columns:1fr auto;gap:16px;align-items:center;margin-top:14px;padding:14px 18px;background:var(--bg2);border:1px solid var(--ln);border-left:3px solid var(--num);border-radius:6px}
+.choice b{font:700 calc(16px * var(--ts, 1)) "Chivo Mono"}.choice .cv{color:var(--warn)}.choice .cv.yes{color:var(--str)}.choice .cv.no{color:var(--key)}.choice p{margin:4px 0 0;font-size:calc(14px * var(--ts, 1));color:#bdc1c6}
+.ch-b{min-height:44px;padding:10px 14px;border-radius:5px;border:1px solid #5f6368;background:transparent;color:var(--tx);font:600 calc(14px * var(--ts, 1)) "Chivo Mono";cursor:pointer;white-space:nowrap}.ch-b:hover{border-color:var(--num)}
+@media (max-width:760px){.rights{grid-template-columns:1fr}.choice{grid-template-columns:1fr}.ch-b{width:100%}}
+/* How I keep it safe: the DevTools Security panel, with a safe to break into */
+.safe{display:grid;grid-template-columns:230px minmax(0,1fr);background:var(--bg2);border:1px solid var(--ln);border-radius:0 0 6px 6px;overflow:hidden}
+.vault{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:20px 14px;border-right:1px solid var(--ln);background:radial-gradient(#3c404388 1px,transparent 1.2px) 0 0/14px 14px}
+.vault svg{width:100%;max-width:200px;height:auto;overflow:visible}
+.v-door{transform-box:fill-box;transform-origin:0 50%;transition:transform .7s cubic-bezier(.5,0,.2,1) .35s}.v-wheel{transform-box:fill-box;transform-origin:50% 50%;transition:transform .45s ease-in-out}
+.v-in{opacity:0;transform:translateY(16px);transition:opacity .2s .6s,transform .45s cubic-bezier(.3,1.5,.5,1) .8s}
+.v-led{fill:var(--key)}.v-say{opacity:0;transition:opacity .25s 1.15s}
+.open .v-wheel{transform:rotate(200deg)}.open .v-door{transform:scaleX(-.24)}.open .v-in{opacity:1;transform:none}.open .v-led{fill:var(--str)}.open .v-say{opacity:1}
+.safe:not(.open) :is(.v-door,.v-in,.v-say){transition-delay:0s}
+.crack{min-height:44px;padding:10px 14px;border-radius:4px;border:1px solid var(--warn);background:transparent;color:var(--warn);font:600 calc(14px * var(--ts, 1)) "Chivo Mono",monospace;cursor:pointer}.crack:hover{background:#fdd6631a}
+.chk{list-style:none;margin:0;padding:0}.chk li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:3px 14px;padding:14px 18px;border-bottom:1px solid var(--ln);font-size:calc(15px * var(--ts, 1));line-height:1.5;color:#bdc1c6}
+.chk b{font:600 calc(15px * var(--ts, 1)) "Chivo Mono",monospace;color:var(--tx)}.chk span{grid-column:1/-1}
+.chk em{font:600 calc(12.5px * var(--ts, 1)) "Chivo Mono",monospace;color:var(--mu)}.chk em.ok{color:var(--str)}.chk em.no{color:var(--warn)}
+.verdict{margin:0!important;min-height:calc(26px + 42px * var(--ts, 1));padding:13px 18px;max-width:none!important;font:500 calc(14px * var(--ts, 1))/1.5 "Chivo Mono",monospace;color:var(--mu)!important}.verdict::before{content:"> ";color:var(--num)}.open .verdict{color:var(--str)!important}
+@media (max-width:760px){.safe{grid-template-columns:minmax(0,1fr)}.vault{border-right:0;border-bottom:1px solid var(--ln)}.vault svg{max-width:180px}.chk em{grid-column:1/-1;order:1}.chk em:empty{display:none}}
+@media (prefers-reduced-motion:reduce){.safe *{transition:none!important}}
+/* English / French switch */
+html.fr-wait body{visibility:hidden}.top-r{display:flex;align-items:center;gap:10px}
+.lang-btn{min-width:44px;min-height:44px;padding:0 9px;border:1px solid var(--ln);border-radius:4px;background:var(--bg2);color:var(--tx);font:700 calc(14px * var(--ts, 1)) "Chivo Mono";cursor:pointer}.lang-btn:hover{border-color:var(--num)}
+:lang(fr) h1{font-size:clamp(34px,4.5vw,58px)}:lang(fr) .who li.gone::before{content:"(retiré)"}:lang(fr) .who li.gone::after{content:"police"}
+:lang(fr) .opt,:lang(fr) .pill{white-space:normal}.fr-note{margin:12px 0 0;font-size:calc(15px * var(--ts, 1))}
+.who em a{display:table;margin-top:5px;padding-block:3px}.more{margin:26px 0 0;border-top:1px solid var(--ln,var(--line))}.more div{display:grid;grid-template-columns:210px 1fr;gap:4px 20px;padding:12px 0;border-bottom:1px solid var(--ln,var(--line))}.more dt{font-weight:700}.more dd{margin:0}@media(max-width:800px){.more div{grid-template-columns:1fr}}
+</style>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top"><a href="index.html" aria-label="Heramb Pradip Pawar, home"><img src="assets/logo.svg" width="40" height="40" alt=""></a><div class="top-r"><button class="lang-btn" type="button" lang="fr" aria-label="Voir cette page en français">FR</button><a class="back" href="index.html">← Back to portfolio</a></div></header>
+<main class="wrap" id="main">
+<div class="hero"><div>
+<p class="kick"><span>Application</span> › <span>Storage</span> › <b>madheramb.com</b></p>
+<h1><span class="tg" aria-hidden="true">&lt;h1&gt;</span>Privacy &amp; terms<span class="tg" aria-hidden="true">&lt;/h1&gt;</span></h1>
+<p class="lede">No cookies. No tracking. Here is everything this site keeps, sends or remembers, in plain words.</p>
+<p class="upd">Last updated 30 December 2026</p>
+<nav aria-label="On this page"><ul class="toc"><li><a href="#send">What you send me</a></li><li><a href="#others">Who else sees your visit</a></li><li><a href="#browser">What your browser keeps</a></li><li><a href="#safe">How I keep it safe</a></li><li><a href="#choices">Your choices</a></li><li><a href="#terms">Terms of use</a></li></ul></nav>
+</div>
+<ul class="facts"><li class="con-h" aria-hidden="true">Console <em>Filter</em><em>Default levels ▾</em></li>
+<li><span aria-hidden="true" class="cn">cookies 0</span><div>No cookies, at all<small>The one question you'll see is about notes in your browser.</small></div></li>
+<li><span aria-hidden="true" class="cn">trackers 0</span><div>No analytics or tracking<small>I don't count you, follow you or sell anything.</small></div></li>
+<li><span aria-hidden="true" class="cn">requests 1</span><div>Only what you choose to send<small>The contact form is the one thing that reaches me.</small></div></li>
+</ul></div>
+
+<section id="send" aria-labelledby="send-h"><h2 id="send-h">What you send me<i>only if you write</i></h2><div>
+<div class="flow"><div>You fill in the form<small>name, email, project type, message</small></div><b aria-hidden="true">POST →</b><div>Web3Forms<small>a form service that delivers it</small></div><b aria-hidden="true">→</b><div>My inbox<small>a Gmail address only I read</small></div></div>
+<p>I use your message only to reply to you. I don't add you to a mailing list or pass your details to anyone else. I keep the email for as long as the conversation is useful, and delete it if you ask.</p>
+<p>Two services handle it on the way, so your message leaves Canada. Web3Forms is run by Web3Creative in India, with servers in the United States. It keeps a copy for up to three years and may note your IP address, your browser and the page you wrote from. Gmail is run by Google, which stores the email in my inbox.</p>
+<p>Writing to me is your choice, and that's my permission to use what you send. Change your mind and I'll delete it, in my inbox and at Web3Forms.</p>
+</div></section>
+
+<section id="others" aria-labelledby="others-h"><h2 id="others-h">Who else sees your visit<i>the honest list</i></h2><div>
+<p>Loading any website shares your IP address with the servers involved. For this one, that's:</p>
+<div class="net-h" aria-hidden="true"><span>Name</span><span>Status</span><span>Type</span><span>What it sees</span></div><ul class="who">
+<li data-st="200" data-ty="document"><b>GitHub Pages</b>Hosts the site. Like every host, it keeps short-lived server logs for security.<br><em>every visit</em></li>
+<li data-st="200" data-ty="fetch"><b>Open-Meteo</b>Gives Little H Markham's weather. It's only told Markham's location, never yours. Its server logs are deleted after 90 days.<br><em>home, moodboard and all four case studies<br><a href="https://open-meteo.com/" target="_blank" rel="noopener">Weather data by Open-Meteo.com</a></em></li>
+<li data-st="200" data-ty="xhr · POST"><b>Web3Forms</b>Delivers the contact form and keeps a copy, as above.<br><em>only when you press send</em></li>
+<li data-st="250" data-ty="mail"><b>Gmail (Google)</b>Holds the emails that reach my inbox.<br><em>only when you write to me</em></li>
+<li class="gone" data-st="(removed)" data-ty="font"><b>Google Fonts</b>Not any more: every typeface now comes from this site itself.<br><em>removed<br><a href="assets/fonts/LICENSES.txt">Font licences</a></em></li>
+</ul>
+<p style="margin-top:14px">Links to Behance, LinkedIn, Figma, Credly and Devpost take you to their sites, where their own privacy policies apply.</p>
+</div></section>
+
+<section id="browser" aria-labelledby="browser-h"><h2 id="browser-h">What your browser keeps<i>small notes, never sent</i></h2><div>
+<p>To make the site feel personal, it can leave up to 16 small notes in your own browser (local storage, not cookies). They never leave your device and I can't see them, but you can: a green dot means a note is stored right now, and “Show my data” shows exactly what it holds.</p>
+<div class="pane-h" aria-hidden="true"><span>▾ Local storage</span><b>https://madheramb.com</b><span class="lg"><i class="dot on" aria-hidden="true"></i>stored in your browser now <i class="dot" aria-hidden="true"></i>not stored</span></div><table><thead><tr><th>Key</th><th>What it remembers</th><th>Expires</th></tr></thead><tbody><tr data-key="hp-consent" data-w="l"><td class="k"><i class="dot" title="Not stored"></i><code>hp-consent</code></td><td>Your answer to the console message: “sure” or “maybe next time”</td><td><span class="pill s">until you clear it</span></td></tr><tr data-key="hp-guest" data-w="l"><td class="k"><i class="dot" title="Not stored"></i><code>hp-guest</code></td><td>The name you told Little H, so he can greet you <span class="opt">only if you said “sure”</span></td><td><span class="pill s">until you clear it</span></td></tr><tr data-key="hp-role" data-w="l"><td class="k"><i class="dot" title="Not stored"></i><code>hp-role</code></td><td>Whether you said you’re hiring or just browsing <span class="opt">only if you said “sure”</span></td><td><span class="pill s">until you clear it</span></td></tr><tr data-key="hp-theme" data-w="l"><td class="k"><i class="dot" title="Not stored"></i><code>hp-theme</code></td><td>Your light or dark choice</td><td><span class="pill s">until you clear it</span></td></tr><tr data-key="hp-lang" data-w="l"><td class="k"><i class="dot" title="Not stored"></i><code>hp-lang</code></td><td>Whether you read the site in English or French</td><td><span class="pill s">until you clear it</span></td></tr><tr data-key="hp-a11y" data-w="l"><td class="k"><i class="dot" title="Not stored"></i><code>hp-a11y</code></td><td>Your accessibility settings (text size, contrast, readable font, links, stopped animations), used on every page</td><td><span class="pill s">until you clear it</span></td></tr><tr data-key="hp-last" data-w="l"><td class="k"><i class="dot" title="Not stored"></i><code>hp-last</code></td><td>Where you stopped reading, to offer “pick up where you left off” <span class="opt">only if you said “sure”</span></td><td><span class="pill s">until you clear it</span></td></tr><tr data-key="hp-wx" data-w="l"><td class="k"><i class="dot" title="Not stored"></i><code>hp-wx</code></td><td>Markham’s weather, so it isn’t fetched on every page <span class="opt">only if you said “sure”</span></td><td><span class="pill s">refreshed every 30 min</span></td></tr><tr data-key="hp-almanac" data-w="l"><td class="k"><i class="dot" title="Not stored"></i><code>hp-almanac</code></td><td>The boxes you ticked on the moodboard <span class="opt">only if you said “sure”</span></td><td><span class="pill s">until you clear it</span></td></tr><tr data-key="hp-tried" data-w="l"><td class="k"><i class="dot" title="Not stored"></i><code>hp-tried</code></td><td>Which things you’ve tried in the moodboard game <span class="opt">only if you said “sure”</span></td><td><span class="pill s">until you clear it</span></td></tr><tr data-key="hp-visit" data-w="s"><td class="k"><i class="dot" title="Not stored"></i><code>hp-visit</code></td><td>That this tab’s visit has started, so “pick up where you left off” is offered once</td><td><span class="pill t">until you close the tab</span></td></tr><tr data-key="hp-studio-seen" data-w="s"><td class="k"><i class="dot" title="Not stored"></i><code>hp-studio-seen</code></td><td>That the “site builds itself” intro already played</td><td><span class="pill t">until you close the tab</span></td></tr><tr data-key="hp-guest-skip" data-w="s"><td class="k"><i class="dot" title="Not stored"></i><code>hp-guest-skip</code></td><td>That you’d rather not give Little H your name, so he doesn’t ask again</td><td><span class="pill t">until you close the tab</span></td></tr><tr data-key="hp-plane" data-w="s"><td class="k"><i class="dot" title="Not stored"></i><code>hp-plane</code></td><td>That Little H’s night-time paper plane already flew</td><td><span class="pill t">until you close the tab</span></td></tr><tr data-key="hp-return" data-w="s"><td class="k"><i class="dot" title="Not stored"></i><code>hp-return</code></td><td>Where to put you back when you return from a case study</td><td><span class="pill t">until you close the tab</span></td></tr><tr data-key="hp-cv-mode" data-w="s"><td class="k"><i class="dot" title="Not stored"></i><code>hp-cv-mode</code></td><td>Which résumé view you picked: creative or plain text</td><td><span class="pill t">until you close the tab</span></td></tr><tr data-key="hp-tried" data-w="s"><td class="k"><i class="dot" title="Not stored"></i><code>hp-tried</code></td><td>Which things you’ve tried in the moodboard game, for this visit</td><td><span class="pill t">until you close the tab</span></td></tr></tbody></table>
+<div class="choice" id="choice"><div><b>rememberMe: <span class="cv" id="cv">not answered yet</span></b><p id="cp">Essentials are always kept. This decides the notes marked “only if you said sure”.</p></div><button type="button" class="ch-b" id="ch-b">sure, Little H 👋</button></div>
+<div class="mine">
+<button type="button" class="mine-b" id="mine-b" aria-expanded="false" aria-controls="mine-p">▸ Show my data</button>
+<div class="mine-p" id="mine-p" hidden>
+<p class="mine-h">&gt; what this browser holds for madheramb.com <span>only you can see this, and it isn’t sent anywhere</span></p>
+<ul class="mine-l" id="mine-l" data-no-fr></ul>
+<p class="note-tab">Notes that last “until you close the tab” only show here if you opened this page in the same tab.</p>
+</div></div>
+<div class="forget"><img src="assets/mood/lh/wave.webp" width="120" height="144" alt="" loading="lazy"><p><b>Clear site data</b>Wipes every note above from this browser. Little H will greet you like it's your first visit.</p><div><button type="button" id="forget">⊘ Forget me</button><small id="forget-n" aria-live="polite">Counting…</small></div></div>
+</div></section>
+
+<section id="safe" aria-labelledby="safe-h"><h2 id="safe-h">How I keep it safe<i>go on, try to break in</i></h2><div>
+<div class="pane-h" aria-hidden="true"><span>Security</span><b>https://madheramb.com</b></div>
+<div class="safe" id="vault">
+<div class="vault"><svg viewBox="0 0 200 200" aria-hidden="true">
+<path d="M52 184h18v10H52zM150 184h18v10h-18z" fill="#17181a" stroke="#5f6368" stroke-width="2"/><rect x="36" y="22" width="150" height="164" rx="10" fill="#3c4043" stroke="#9aa0a6" stroke-width="2.5"/>
+<rect x="50" y="36" width="122" height="136" rx="5" fill="#17181a" stroke="#5f6368" stroke-width="2"/><path d="M172 58c-10-2-18-10-20-22M172 74c-20-3-34-18-37-38M172 36l-32 34" fill="none" stroke="#5f6368" stroke-width="1.2"/>
+<g class="v-in"><image href="assets/mood/lh/coffee.webp" x="44.3" y="34.9" width="130.7" height="156.8"/></g>
+<g class="v-door"><rect x="50" y="36" width="122" height="136" rx="5" fill="#4b5056" stroke="#9aa0a6" stroke-width="2.5"/><rect x="60" y="46" width="102" height="116" rx="4" fill="none" stroke="#6b7178" stroke-width="2"/>
+<g fill="#9aa0a6"><circle cx="67" cy="53" r="2.2"/><circle cx="155" cy="53" r="2.2"/><circle cx="67" cy="155" r="2.2"/><circle cx="155" cy="155" r="2.2"/></g>
+<g class="v-wheel"><circle cx="111" cy="108" r="29" fill="none" stroke="#e8eaed" stroke-width="5"/><path d="M111 72v72M79.800 90l62.400 36M79.800 126l62.400-36" stroke="#e8eaed" stroke-width="4" stroke-linecap="round"/><circle cx="111" cy="108" r="9" fill="#8ab4f8" stroke="#202124" stroke-width="2"/></g><circle class="v-led" cx="111" cy="58" r="4"/></g>
+<g class="v-say"><path d="M108 0h82a8 8 0 0 1 8 8v20a8 8 0 0 1-8 8h-46l-9 11-1-11h-26a8 8 0 0 1-8-8V8a8 8 0 0 1 8-8z" fill="#fdd663" stroke="#202124" stroke-width="2"/><text x="149" y="23" text-anchor="middle" font-family="Chivo Mono,monospace" font-weight="700" font-size="13.500" fill="#202124">Occupied!</text></g>
+</svg><button type="button" class="crack" id="crack" aria-describedby="verdict">Try to break in</button></div>
+<div><ul class="chk">
+<li><b>A locked line</b><em data-c="line"></em><span>The site always uses HTTPS, so nobody can read or change it on its way to you.</span></li>
+<li><b>No strangers' code</b><em data-c="code"></em><span>Your browser has orders to run this site's own code and nothing else.</span></li>
+<li><b>Nothing worth stealing</b><em data-c="loot"></em><span>No accounts, no passwords, no payments, no database. It's the most boring heist in town.</span></li>
+</ul><p class="verdict" id="verdict" role="status">Three real checks, run in your own browser.</p></div>
+</div>
+<p style="margin-top:16px">Your message only leaves this site when you press send. No website is perfectly secure, so please don't send me passwords or anything you'd keep in a real safe.</p>
+</div></section>
+
+<section id="choices" aria-labelledby="choices-h"><h2 id="choices-h">Your choices<i>and your rights</i></h2><div>
+<ul class="rights"><li><b><span class="pr">&gt;</span> see()</b>Ask what I hold about you, which is at most your messages.</li><li><b><span class="pr">&gt;</span> fix()</b>Ask me to correct anything that's wrong.</li><li><b><span class="pr">&gt;</span> delete()</b>Ask me to delete our conversation. I'll confirm when it's done.</li><li><b><span class="pr">&gt;</span> report()</b>Found a crack in the site? Tell me before you tell the internet, and I'll fix it.</li></ul>
+<p>One address for all four. Write to me and I'll reply within 30 days.</p>
+<a class="mail" href="mailto:madheramb@gmail.com?subject=Privacy%20or%20security">madheramb@gmail.com</a>
+<dl class="more"><div><dt>Who's in charge</dt><dd>Heramb Pradip Pawar, owner of this site, looks after personal information here.</dd></div><div><dt>Not happy with my answer?</dt><dd>You can complain to the privacy regulator where you live.</dd></div><div><dt>Do Not Track</dt><dd>If your browser sends it, nothing changes, because nobody is tracked here to begin with.</dd></div><div><dt>If this page changes</dt><dd>The date at the top changes with it.</dd></div></dl>
+</div></section>
+
+<section id="terms" aria-labelledby="terms-h"><h2 id="terms-h">Terms of use<i>four, kept short</i></h2><div>
+<ol class="terms">
+<li><b>Mine, all mine.</b>The designs, words, illustrations and Little H are © Heramb Pawar. Admire freely, borrow politely: ask me first.</li>
+<li><b>No clients were harmed in the making of this site.</b>Every case study here is a project I designed myself. No client, no NDA, nobody to blame but me.</li>
+<li><b>Shipped, not perfect.</b>The site comes as it is. I keep it accurate, but bugs sneak in and servers take naps, so I can't promise it's error-free or always online.</li>
+<li><b>Exit signs ahead.</b>Links to other sites take you out of the building. What happens there is up to them, not me. Little H can't follow you.</li>
+</ol>
+</div></section>
+</main>
+<footer><span class="sb">● <span id="sb-n">0 notes</span> stored · 0 cookies · 0 trackers · 4 third parties</span>© 2026 Heramb Pradip Pawar · Markham, Ontario · <a href="index.html">Back to portfolio</a></footer>
+<script>
+  // French words, only fetched when French is chosen; if they can't load, the page stays in English
+  if (document.documentElement.lang === 'fr-CA') {
+    // if the French can't load, show the English
+    addEventListener('error', function (e) { if (e.target.id === 'fr-js') { document.documentElement.lang = 'en'; document.documentElement.classList.remove('fr-wait'); } }, true);
+    document.write('<script id="fr-js" src="fr-privacy.js?v=87b7395f"><\/script>');
+  }
+</script>
+<script>
+// "Forget me": counts and clears this site's own notes (local + session storage, all named hp-…)
+(() => {
+  const T = window.hpTr || ((s) => s);   // French page: the stored values themselves are shown untouched
+  const btn = document.getElementById('forget'), out = document.getElementById('forget-n');
+  const keys = (s) => { try { return Object.keys(s).filter((k) => k.startsWith('hp-')); } catch (e) { return []; } };
+  const count = () => keys(localStorage).length + keys(sessionStorage).length;
+  const say = () => { const n = count(); const sb = document.getElementById('sb-n'); if (sb) sb.textContent = n + (n === 1 ? ' note' : ' notes'); out.textContent = n ? `${n} note${n === 1 ? '' : 's'} stored in this browser` : 'Nothing stored in this browser'; btn.disabled = !n; btn.textContent = n ? '⊘ Forget me' : 'Forgotten ✓'; };
+  btn.addEventListener('click', () => {
+    [localStorage, sessionStorage].forEach((s) => keys(s).forEach((k) => { try { s.removeItem(k); } catch (e) {} }));
+    say(); out.textContent = 'Done. This browser has forgotten you.';
+  });
+  say();
+  // the dot beside each key: filled when that note is in this browser right now
+  const dots = () => document.querySelectorAll('#browser tbody tr[data-key]').forEach((tr) => {
+    let v = null; try { v = (tr.dataset.w === 's' ? sessionStorage : localStorage).getItem(tr.dataset.key); } catch (e) {}
+    const on = v !== null && v !== ''; tr.classList.toggle('on', on);
+    const d = tr.querySelector('.dot'); d.classList.toggle('on', on); d.title = on ? 'Stored in your browser now' : 'Not stored';
+    d.setAttribute('role', 'img'); d.setAttribute('aria-label', on ? 'stored now' : 'not stored');
+  });
+  dots();
+  // "Show my data": lists exactly what this browser holds for the site (read here only, never sent)
+  const pretty = (v) => { try { const o = JSON.parse(v); if (o && typeof o === 'object') { ['at', 't'].forEach((f) => { if (typeof o[f] === 'number' && o[f] > 1e12) o[f] = new Date(o[f]).toLocaleString(); }); return JSON.stringify(o); } } catch (e) {} return v; };
+  const mineB = document.getElementById('mine-b'), mineP = document.getElementById('mine-p'), mineL = document.getElementById('mine-l');
+  const fill = () => {
+    mineL.textContent = '';
+    const all = [...keys(localStorage).map((k) => [k, localStorage]), ...keys(sessionStorage).map((k) => [k, sessionStorage])];
+    if (!all.length) { const li = document.createElement('li'); li.className = 'none'; li.textContent = T('Nothing. This browser holds no notes from this site.'); mineL.append(li); return; }
+    all.forEach(([k, st]) => {
+      let v = ''; try { v = st.getItem(k) || ''; } catch (e) {}
+      const li = document.createElement('li'), kb = document.createElement('b'), vs = document.createElement('span');
+      kb.textContent = k; vs.textContent = pretty(v) || T('(empty)'); li.append(kb, vs); mineL.append(li);
+    });
+  };
+  mineB.addEventListener('click', () => {
+    const open = mineB.getAttribute('aria-expanded') !== 'true';
+    mineB.setAttribute('aria-expanded', open); mineP.hidden = !open;
+    mineB.textContent = open ? '▾ Hide my data' : '▸ Show my data';
+    if (open) fill();
+  });
+  btn.addEventListener('click', () => { dots(); showChoice(); if (!mineP.hidden) fill(); });
+  // the console answer, and a switch to change it
+  const cv = document.getElementById('cv'), chB = document.getElementById('ch-b');
+  const showChoice = () => {
+    const c = window.HPConsent ? HPConsent.get() : null;
+    cv.textContent = c === 'yes' ? 'true' : c === 'no' ? 'false' : 'not answered yet';
+    cv.className = 'cv' + (c === 'yes' ? ' yes' : c === 'no' ? ' no' : '');
+    chB.textContent = c === 'yes' ? 'switch to essentials only' : 'sure, Little H 👋';
+  };
+  chB.addEventListener('click', () => {
+    if (!window.HPConsent) return;
+    HPConsent.set(HPConsent.get() !== 'yes');
+    showChoice(); dots(); say(); if (!mineP.hidden) fill();
+  });
+  showChoice();
+
+})();
+</script>
+<script>
+  // "Try to break in": three real checks in the visitor's own browser. Nothing is sent anywhere
+  (() => {
+    const box = document.getElementById('vault'), b = document.getElementById('crack'), v = document.getElementById('verdict'), T = window.hpTr || ((s) => s);
+    const put = (k, t, ok) => { const e = box.querySelector('[data-c="' + k + '"]'); e.textContent = t; e.className = ok ? 'ok' : 'no'; };
+    const IDLE = v.textContent;
+    b.addEventListener('click', () => {
+      const on = box.classList.toggle('open');
+      b.textContent = T(on ? 'Lock it again' : 'Try to break in');
+      if (!on) { box.querySelectorAll('.chk em').forEach((e) => { e.textContent = ''; e.className = ''; }); v.textContent = IDLE; return; }
+      const line = location.protocol === 'https:';
+      put('line', T(line ? '✓ HTTPS is on' : 'not online yet'), line);
+      // plant a harmless stranger's script; the page's security rules should refuse to run it
+      delete window.hpStranger;
+      const s = document.createElement('script'); s.textContent = 'window.hpStranger = 1'; document.body.append(s); s.remove();
+      const code = !window.hpStranger;
+      put('code', T(code ? '✓ planted some, blocked' : 'your browser let it run'), code);
+      const loot = !document.cookie && !document.querySelector('input[type="password"]');
+      put('loot', T(loot ? '✓ 0 found' : 'something is here'), loot);
+      v.textContent = T(code && loot ? 'You got in. All that was inside: Little H, on his coffee break.' : 'One check didn’t pass in this browser. I’d love to hear about it.');
+    });
+  })();
+</script>
+<script src="lang.js?v=96faf408" defer></script>
+<script src="read.js?v=a5ffad8c" data-page="privacy" defer></script>
+</html>
