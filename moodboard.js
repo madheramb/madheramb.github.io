@@ -1322,12 +1322,13 @@ document.querySelectorAll('.pq').forEach((li) => {
   const bars = [...box.querySelectorAll('.pgb')], say = box.querySelector('[role=status]'), pc = box.querySelector('.pgb-pc b'), go = box.querySelector('.pgb-go');
   const still = () => matchMedia('(prefers-reduced-motion: reduce)').matches || document.documentElement.classList.contains('calm');
   const mood = (b, t) => { b.querySelector('.pgb-m').textContent = t; };
+  const passed = bars.filter((b) => !b.classList.contains('part')).length;
   const full = (b) => +b.style.getPropertyValue('--w');
   let raf = 0, begun = false;
   // rows grow one whole stitch at a time, however wide the row is
   const at = (b, p) => { const n = Math.max(1, Math.round(b.querySelector('.pgb-r').offsetWidth / 17)); b.style.setProperty('--p', (Math.round(p * n) / n).toFixed(4)); };
   const rest = (b) => { if (b.classList.contains('part')) at(b, full(b)); else b.style.removeProperty('--p'); };
-  const settle = () => { cancelAnimationFrame(raf); raf = 0; bars.forEach((b) => { b.classList.remove('sewing'); rest(b); mood(b, b.dataset.m); }); pc.textContent = '17'; };
+  const settle = () => { cancelAnimationFrame(raf); raf = 0; bars.forEach((b) => { b.classList.remove('sewing'); rest(b); mood(b, b.dataset.m); }); pc.textContent = passed; };
   bars.forEach(rest); addEventListener('resize', () => { if (!raf) bars.forEach(rest); });
   // every bar loads at its own pace: some sprint, some stop halfway for a think
   function load() {
@@ -1349,9 +1350,9 @@ document.querySelectorAll('.pq').forEach((li) => {
   }
   function hop(b) { b.classList.remove('hop'); void b.offsetWidth; b.classList.add('hop'); }
   box.addEventListener('animationend', (e) => { if (e.animationName === 'pgbKnot') e.target.closest('.pgb').classList.remove('hop'); });
-  go.addEventListener('click', () => { load(); say.textContent = 'Sewn again. Still 17 of 19.'; });
-  // the two stuck ones can be tugged. It does not help, and they say why
-  const lines = { close: ['Ow. Thimble, please.', 'The demo’s meant to be a tight fit.', 'Don’t. You’ll rip it.'], alone: ['It needs a real person.', 'Could it be you?', 'Any steady hands?'] };
+  go.addEventListener('click', () => { load(); say.textContent = `Sewn again. Still ${passed} of ${bars.length}.`; });
+  // the stuck one can be tugged. It does not help, and it says why
+  const lines = { close: ['Ow. Thimble, please.', 'The demo’s meant to be a tight fit.', 'Don’t. You’ll rip it.'] };
   box.querySelectorAll('.pgb-push').forEach((btn) => {
     let n = 0, tm = 0, r2 = 0; const b = btn.closest('.pgb');
     btn.addEventListener('click', () => {
