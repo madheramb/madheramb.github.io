@@ -2,10 +2,10 @@
 <html lang="en" data-dark>
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-yw0C5SJBR4NyEAsAhri6Kk0gQnTLzdyRc4I3pGwu7Ec=' 'sha256-riYi+V4i7xqqVspLL1/ULlp1+TQtFdQ9+HAuiWOB1hY=' 'sha256-Sr5P6TySoIn/1hx7+M4+w6EV66G+aclEu+r7+PlNuy4=' 'sha256-JPHDBUEgwgJnbb6R4M7EfuwqdUHi9VWZhtA9v2S+xdg=' 'sha256-P9wRsZy/kIW4t5vpJYT/gAdcBCqZh+C3BYiwWCwU9kc='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self' https://api.open-meteo.com; object-src 'none'; frame-src 'none'; base-uri 'self'; form-action 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-yw0C5SJBR4NyEAsAhri6Kk0gQnTLzdyRc4I3pGwu7Ec=' 'sha256-riYi+V4i7xqqVspLL1/ULlp1+TQtFdQ9+HAuiWOB1hY=' 'sha256-2Tdt6zPbOsRaRE/sLDYLxfzBTM9wVN9b+0wuxmSp/Wc=' 'sha256-JPHDBUEgwgJnbb6R4M7EfuwqdUHi9VWZhtA9v2S+xdg=' 'sha256-P9wRsZy/kIW4t5vpJYT/gAdcBCqZh+C3BYiwWCwU9kc='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self' https://api.open-meteo.com; object-src 'none'; frame-src 'none'; base-uri 'self'; form-action 'self'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <script src="consent.js?v=7"></script>
-<script src="tools.js?v=d238ca12"></script>
+<script src="tools.js?v=05c5369b"></script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>HiveBuilds case study — Heramb Pradip Pawar</title>
 <meta name="description" content="HiveBuilds: a smart building platform for managers and occupants. Energy, occupancy, maintenance, security and comfort in one place. A UX case study.">
@@ -419,7 +419,7 @@
   if (document.documentElement.lang === 'fr-CA') {
     // if the French can't load, show the English
     addEventListener('error', function (e) { if (e.target.id === 'fr-js') { document.documentElement.lang = 'en'; document.documentElement.classList.remove('fr-wait'); } }, true);
-    document.write('<script id="fr-js" src="fr-hive.js?v=dd46f72d"><\/script>');
+    document.write('<script id="fr-js" src="fr-hive.js?v=c9c2a9aa"><\/script>');
   }
 </script>
 <script>window.MINI_PAGE = {"outfit": "hive", "sel": ".cs-canvas > .fr", "lines": {"lobby": "Going <b>up</b>? 🛗", "problem": "Fix the <b>faults</b> 🔧", "people": "Meet <b>Emma</b> and <b>Mark</b>", "needs": "Open a <b>cell</b> 🐝", "competitors": "The <b>neighbours</b>", "process": "Emma’s <b>journey</b>", "challenges": "The <b>boardroom</b>", "solution": "Switch it <b>on</b> ⚡", "flow": "The <b>directory</b>", "screens": "The <b>show floor</b> ✨", "roof": "You made it! 🐝"}, "about": {"lobby": "The lobby of the HiveBuilds case study. Each scroll takes you up a floor.", "problem": "The building’s fault panel: seven problems, and the part of HiveBuilds that fixes each.", "people": "Emma runs the building, Mark works in it.", "needs": "What managers and occupants need, and who the platform is for.", "competitors": "Johnson Controls, Siemens and Schneider Electric, and the gap they leave.", "process": "The design process and Emma’s journey, stage by stage.", "challenges": "The business risks the design had to keep in mind.", "solution": "Twelve modules in one control room.", "flow": "How people move through the platform.", "screens": "Seven final screens, each tied to the fault it fixes.", "roof": "Thanks for reading."}, "emoji": "🐝"};</script>

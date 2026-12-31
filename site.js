@@ -494,7 +494,7 @@ try {
         });
         const data = await res.json();
         if (!data.success) throw new Error(data.message);
-        status.textContent = 'Thanks! Your message is on its way.';
+        status.textContent = 'Thanks! Your message is sent.';
         form.reset();
       } catch (err) {
         status.textContent = 'That didn’t send. Please email madheramb@gmail.com instead.';
@@ -2819,7 +2819,7 @@ try {
   function bubble(text, who = 'h', extra = '') {
     const m = document.createElement('div');
     m.className = `msg ${who} ${extra}`;
-    m.innerHTML = `<span class="chat-av" aria-hidden="true">${who === 'you' ? (A.name ? A.name[0].toUpperCase() : 'Y') : AV}</span><p></p>${who === 'you' ? '<i class="seen" aria-hidden="true">Seen ✓✓</i>' : ''}`;
+    m.innerHTML = `<span class="chat-av" aria-hidden="true">${who === 'you' ? (A.name ? A.name[0].toUpperCase() : 'Y') : AV}</span><p></p>`;
     m.querySelector('p').textContent = text;
     log.appendChild(m); scroll();
     return m;
@@ -2835,6 +2835,11 @@ try {
     }
     return bubble(text, 'h', extra);
   }
+  function grow() {   // as tall as the message, until the CSS limit; after that it scrolls
+    ta.style.height = 'auto';
+    ta.style.height = ta.scrollHeight + 'px';
+    ta.style.overflowY = ta.scrollHeight > ta.clientHeight + 1 ? 'auto' : '';
+  }
   function askText(kind, label) {
     chips.innerHTML = ''; err.textContent = '';
     composer.hidden = false;
@@ -2843,6 +2848,8 @@ try {
     const el = multi ? ta : input;
     if (!multi) { input.type = kind; input.autocomplete = kind === 'email' ? 'email' : 'name'; input.maxLength = kind === 'email' ? 254 : 80; }
     el.value = ''; el.placeholder = label; el.setAttribute('aria-label', label); el.removeAttribute('aria-invalid');
+    if (multi) grow();
+    requestAnimationFrame(scroll);   // keep the newest message in view above the box
     if (chat.dataset.started === 'user') el.focus({ preventScroll: true });
     return new Promise((res) => { waiting = res; });
   }
@@ -2852,7 +2859,7 @@ try {
     list.forEach((txt, i) => {
       const b = document.createElement('button');
       b.type = 'button'; b.className = 'chat-chip' + (primary && i === 0 ? ' primary' : ''); b.textContent = txt;
-      if (ICON[txt]) b.dataset.ic = ICON[txt];
+      if (ICON[plain(txt)]) b.dataset.ic = ICON[plain(txt)];
       b.style.animationDelay = i * 50 + 'ms';
       b.addEventListener('click', () => { chips.innerHTML = ''; waiting && waiting(txt); });
       chips.appendChild(b);
@@ -2872,11 +2879,23 @@ try {
     flyPlane();
     waiting && waiting(v);
   });
-  ta.addEventListener('input', () => { err.textContent = ta.value.length >= ta.maxLength ? 'That’s as long as a message can be here.' : ''; });
+  ta.addEventListener('input', () => { grow(); scroll(); err.textContent = ta.value.length >= ta.maxLength ? 'That’s as long as a message can be here.' : ''; });
   ta.addEventListener('keydown', (e) => { if (e.key === 'Enter' && (e.metaKey || e.ctrlKey)) composer.requestSubmit(); });
 
   // Heramb reacts to each answer with an emoji that pops onto the bubble
   const ICON = { 'Product design': '🎨', 'UX audit or review': '🔍', 'Design system': '🧩', 'Freelance project': '🤝', 'Full-time opportunity': '💼', 'Just saying hi': '😊', 'Send it': '🚀', 'Start over': '↺', 'Try again': '↻', 'Send another message': '✉️' };
+  // on the French page the choices are already translated, so find them by position
+  const TYPES = ['Product design', 'UX audit or review', 'Design system', 'Freelance project', 'Full-time opportunity', 'Just saying hi'];
+  const plain = (t) => TYPES[OPTIONS.indexOf(t)] || t;
+  // the follow-up question that fits each choice
+  const ASK = {
+    'Product design': 'Nice! What are you building, and who is it for? A rough timeline helps too.',
+    'UX audit or review': 'Happy to take a look. Which product or page is it, and what feels off?',
+    'Design system': 'Good call. Are you starting fresh or improving one you have, and who will use it?',
+    'Freelance project': 'Sounds good. What do you need, when do you need it, and do you have a budget in mind?',
+    'Full-time opportunity': 'Thanks for thinking of me! What’s the role, which company is it, and where is it based?',
+    'Just saying hi': 'Love that. Anything you’d like to tell me?',
+  };
   function react(el, emoji) {
     if (!emoji) return;
     const r = document.createElement('span');
@@ -2897,12 +2916,12 @@ try {
     const m = document.createElement('div');
     m.className = 'msg h pc-msg';
     m.innerHTML = `<span class="chat-av" aria-hidden="true">${AV}</span>
-      <div class="postcard"><div class="pc-body"><p class="pc-k">Message delivered</p>
+      <div class="postcard"><div class="pc-body"><p class="pc-k">Message sent</p>
       <p><b>From</b><span class="pc-from"></span></p><p><b>Topic</b><span class="pc-topic"></span></p><p><b>To</b><span>Heramb Pradip Pawar</span></p></div>
       <div class="pc-stamp" aria-hidden="true"><i>✈</i><span>Sent</span><b class="pc-date"></b></div></div>`;
     m.querySelector('.pc-from').textContent = A.name;
-    m.querySelector('.pc-topic').textContent = `${ICON[A.type] || ''} ${A.type}`.trim();
-    m.querySelector('.pc-date').textContent = new Intl.DateTimeFormat('en-CA', { month: 'short', day: 'numeric' }).format(new Date());
+    m.querySelector('.pc-topic').textContent = `${ICON[plain(A.type)] || ''} ${A.type}`.trim();
+    m.querySelector('.pc-date').textContent = new Intl.DateTimeFormat(document.documentElement.lang.startsWith('fr') ? 'fr-CA' : 'en-CA', { month: 'short', day: 'numeric' }).format(new Date());
     log.appendChild(m); scroll();
     const plane = sec.querySelector('.cw-plane');
     if (plane && !calm()) { plane.classList.remove('launch'); void plane.offsetWidth; plane.classList.add('launch'); }
@@ -2943,12 +2962,12 @@ try {
     }
     step(2);
     A.email = await answer(askText('email', 'you@company.com'), '👍');
-    await say('Great. What are we working on?');
+    await say('Great. What brings you here?');
     step(3);
-    A.type = await answer(askChips(OPTIONS), (v) => ICON[v]);
-    await say(A.type === 'Just saying hi' ? 'Love that. Anything you’d like to tell me?' : 'Sounds exciting. Tell me a bit more: goals, timeline, anything that helps.');
+    A.type = await answer(askChips(OPTIONS), (v) => ICON[plain(v)]);
+    await say(ASK[plain(A.type)] || ASK['Just saying hi']);
     step(4);
-    A.message = await answer(askText('textarea', 'Write your message… (⌘/Ctrl + Enter to send)'), '❤️');
+    A.message = await answer(askText('textarea', matchMedia('(pointer: coarse), (max-width: 700px)').matches ? 'Write your message…' : 'Write your message… (⌘/Ctrl + Enter to send)'), '❤️');
     for (;;) {
       step(5);
       await say(`Here’s what I’ll get: ${A.type} from ${A.name} (${A.email}). Ready to send?`);
@@ -2966,7 +2985,7 @@ try {
         if (!data.success) throw new Error(data.message);
         sending.remove(); step(6);
         postcard(); await sleep(calm() ? 0 : 700);
-        await say(`Thanks, ${A.name}! Your message is on its way to my inbox. Talk soon.`, 'ok');
+        await say(`Thanks, ${A.name}! I’ll read it and write back. Talk soon.`, 'ok');
         confetti();
         const again = await answer(askChips(['Send another message']));
         if (again) return run();
