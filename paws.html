@@ -2,7 +2,7 @@
 <html lang="en" data-dark>
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-yw0C5SJBR4NyEAsAhri6Kk0gQnTLzdyRc4I3pGwu7Ec=' 'sha256-9tfEHVQZ8FjHaXx3s19RvIxHC/q6G0CGe+zA/KRNqRU=' 'sha256-OcP324nkZ43g5OC5Hvb/aDVJmctcx4nv1C7QpiUa0/g='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self' https://api.open-meteo.com; object-src 'none'; frame-src 'none'; base-uri 'self'; form-action 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-yw0C5SJBR4NyEAsAhri6Kk0gQnTLzdyRc4I3pGwu7Ec=' 'sha256-riYi+V4i7xqqVspLL1/ULlp1+TQtFdQ9+HAuiWOB1hY=' 'sha256-9tfEHVQZ8FjHaXx3s19RvIxHC/q6G0CGe+zA/KRNqRU=' 'sha256-OcP324nkZ43g5OC5Hvb/aDVJmctcx4nv1C7QpiUa0/g=' 'sha256-eDdKgJPHeqR2SrqApOB8ZgXGoD/r7Ub0Jh1EXl/CJs4='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self' https://api.open-meteo.com; object-src 'none'; frame-src 'none'; base-uri 'self'; form-action 'self'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <script src="consent.js?v=7"></script>
 <script src="tools.js?v=d238ca12"></script>
@@ -34,11 +34,15 @@
   })();
 </script>
 <link href="assets/fonts/fonts-paws.css" rel="stylesheet">
-<link rel="stylesheet" href="scrollbar.css?v=1f8aa0d9">
-<link rel="stylesheet" href="case.css?v=cd2a064e">
+<link rel="stylesheet" href="scrollbar.css?v=bac0956b">
+<link rel="stylesheet" href="case.css?v=e2e798c5">
 <link rel="stylesheet" href="cursor.css?v=1">
 <link rel="stylesheet" href="mini.css?v=30">
 <link rel="stylesheet" href="paws-dark.css?v=67cd2878" media="screen">
+<script>
+  // draw the top of the page first (case.css, html.fp); not when the visitor is headed for a spot further down
+  (function () { var n = (performance.getEntriesByType('navigation')[0] || {}).type; if (!location.hash && (n === 'navigate' || n === 'prerender')) document.documentElement.classList.add('fp'); })();
+</script>
 </head>
 <body>
 <a class="skip" href="#cover">Skip to the case study</a>
@@ -90,7 +94,7 @@
           <p class="cv-kicker"><span class="dot"></span>UX case study · Web app · Pet care</p>
           <h1 class="cv-logo"><img class="lg-m" src="assets/paws/logo-mark.webp" width="216" height="172" alt=""><img class="lg-w" src="assets/paws/logo-word.webp" width="270" height="92" alt="PAWS"><span class="sr-only">: a UX case study</span></h1>
           <p class="cv-sub">All your pet’s care in one place, for owners who are short on time.</p>
-          <p class="cv-read"><span data-read>⏱ — min read</span> · <a href="#prototype">try the prototype</a> · <a href="https://www.behance.net/gallery/202455491/PAWs-UI-UX-Case-Study" target="_blank" rel="noopener">Behance ↗</a></p>
+          <p class="cv-read"><span data-read>⏱ — min read</span> · <a href="#prototype">try the prototype</a> · <a href="https://www.behance.net/gallery/202455491/PAWs-UI-UX-Case-Study" target="_blank" rel="noopener">Behance ↗</a></p><span class="ra-slot" aria-hidden="true"></span>
         </div>
         <div class="app cv-app" aria-label="The case study at a glance, shown as the PAWS dashboard">
           <div class="app-bar"><span class="app-logo"><img class="lg-m" src="assets/paws/logo-mark.webp" width="216" height="172" alt=""><img class="lg-w" src="assets/paws/logo-word.webp" width="270" height="92" alt="PAWS"></span><span class="app-title">Dashboard</span><span class="app-me" aria-hidden="true">H</span></div>
@@ -538,10 +542,36 @@
     document.write('<script id="fr-js" src="fr-paws.js?v=0eab197d"><\/script>');
   }
 </script>
-<script src="case.js?v=0ff4d2ca" defer></script>
 <script>window.MINI_PAGE = {"outfit": "paws", "sel": ".cs-canvas > .fr", "lines": {"cover": "Hi! I’m your guide 👋", "overview": "The plan, all <b>ticked</b> ✓", "problem": "Seven problems, one <b>kitchen</b> 👀", "research": "Listen in on the <b>chat</b> 💬", "survey": "Tap <b>your</b> answer!", "market": "Can you finish <b>Saturday</b>? 🐾", "solution": "One home, <b>seven</b> fixes", "personas": "Meet <b>Sarah</b> and <b>Mark</b> 👋", "storyboard": "Her day, <b>before</b> & after", "flow": "Follow the <b>paw prints</b> home 🐾", "wireframes": "Drag to <b>wipe</b> ↔", "visual": "Colours with a <b>job</b>", "screens": "Click to <b>zoom</b> 🔍", "prototype": "Have a <b>go</b>! ▶", "end": "That’s a <b>wrap</b>{name}! 🎉"}, "about": {"cover": "PAWS is a pet care web app I designed end to end. This page walks from what pet owners told me to the final screens.", "overview": "Before designing anything, I set five goals so every decision had a yardstick. They all point at one idea: less juggling for pet owners.", "problem": "These seven problems came straight from talking to pet owners. I put them in one kitchen because that’s how they’re felt: all at once.", "research": "I interviewed 30 pet owners and surveyed 500, so the design rests on what people actually said, not on my guesses.", "survey": "The survey showed the demand was real: 3 in 4 owners would use one app for everything. Answer the questions yourself to compare.", "market": "Each competitor does its own part well. The trouble is the juggling between them, so I made it something you can feel.", "solution": "Every tile on the home screen exists because of a problem we found. Nothing is there just to look nice.", "personas": "Sarah and Mark kept me honest about who I was designing for. Their journeys show where PAWS has to earn trust.", "storyboard": "The storyboard shows the change PAWS should make in a real day, from overwhelmed to relaxed.", "flow": "Four quick steps get you in, then nine sections have to stay easy to find. Try the task: the shortest path to a grooming booking is three clicks.", "wireframes": "Wireframes settled the structure before any colour. Wipe across to see what changed in the final design.", "visual": "Deep blue builds trust, warm orange adds friendliness, and Nunito Sans keeps everything easy to read.", "screens": "Every screen follows one pet, Ghost, so the whole app tells one consistent story.", "prototype": "This is the clickable Figma prototype. Click through it the way a real pet owner would.", "end": "Thanks for reading! The full case study, with every screen, is on Behance."}};</script>
-<script src="mini.js?v=41" defer></script>
-<script src="lang.js?v=96faf408" defer></script>
-<script src="read.js?v=a5ffad8c" data-page="paws" defer></script>
+<script>
+  // once the top is on screen: lay out the other frames one by one, then start the page's scripts, in this order
+  (function () {
+    var h = document.documentElement, begun = false, files = ["case.js?v=0ff4d2ca", "mini.js?v=41", "lang.js?v=96faf408", "read.js?v=15df29d8"];
+    files.forEach(function (f) { var l = document.createElement('link'); l.rel = 'preload'; l.as = 'script'; l.href = f; l.fetchPriority = 'low'; document.head.appendChild(l); });
+    function start() {
+      h.classList.remove('fp');
+      // frames already in view stay as they are: they don't slide in a second time
+      document.querySelectorAll('.cs-canvas > .fr').forEach(function (f) { f.classList.remove('laid'); if (h.dataset.fp && f.getBoundingClientRect().top < innerHeight * .9 && f.getBoundingClientRect().bottom > 0) f.classList.add('in'); });
+      files.forEach(function (f) { var s = document.createElement('script'); s.src = f; s.async = false; if (/^read/.test(f)) s.dataset.page = 'paws'; document.body.appendChild(s); });
+      // a link to one section: the scripts add a little height above it, so line it up again, unless the visitor has already moved
+      var spot = null; try { spot = location.hash.length > 1 && document.getElementById(decodeURIComponent(location.hash.slice(1))); } catch (e) {}
+      if (spot) {
+        var moved = false; ['wheel', 'touchstart', 'keydown', 'pointerdown'].forEach(function (n) { addEventListener(n, function () { moved = true; }, { passive: true, once: true }); });
+        var line = function () { if (!moved) spot.scrollIntoView({ behavior: 'instant' }); };
+        document.body.lastElementChild.addEventListener('load', function () { line(); setTimeout(line, 500); setTimeout(line, 1500); });
+      }
+    }
+    function rest() {
+      if (begun) return; begun = true;
+      if (!h.classList.contains('fp')) return start();
+      h.dataset.fp = '1';
+      var L = [].slice.call(document.querySelectorAll('.cs-canvas > .fr:nth-of-type(n+3)'));
+      (function next() { var f = L.shift(); if (!f || document.hidden) return start(); f.classList.add('laid'); requestAnimationFrame(next); })();
+    }
+    if (document.hidden) return rest();
+    requestAnimationFrame(function () { requestAnimationFrame(rest); });
+    setTimeout(rest, 5000);   // whatever happens, the page starts
+  })();
+</script>
 </body>
 </html>

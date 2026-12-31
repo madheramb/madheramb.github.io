@@ -3,6 +3,7 @@ try {
 /* Shared helpers + the blank-canvas intro.
    The site opens as an empty design canvas; a cursor draws the hero frame, types the name,
    drags in the portrait, picks colours, zooms out to every frame, then presents the real page. */
+document.documentElement.classList.remove('fp');   // the letter has had its head start: open every section before anything is measured
 window.HP = (() => {
   const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
   const rect = (el) => (el ? el.getBoundingClientRect() : { left: 0, top: 0, width: 0, height: 0 });
@@ -625,17 +626,22 @@ try {
       el.appendChild(tx);
       tx.style.setProperty('--d', Math.min(i++ * 22, 520) + 'ms');
     });
-    // Measure headings at their finished weight so typing and tuning never shift the layout.
-    sec.classList.add('tuned');
-    $$('h1, h2', sec).forEach((h) => { h.dataset.h = h.offsetHeight; });
-    sec.classList.remove('tuned');
-    // Spec tags (red-line annotations)
-    $$('h1, h2', sec).forEach((h) => {
-      const spec = document.createElement('span');
-      spec.className = 'spec'; spec.setAttribute('aria-hidden', 'true');
-      h.classList.add('has-spec'); h.appendChild(spec);
-      writeSpec(h);
-    });
+  });
+  // Measure headings at their finished weight so typing and tuning never shift the layout.
+  // All sections together, reading first and writing after, so the browser works the page out once and not once per heading.
+  const heads = sections.flatMap((sec) => $$('h1, h2', sec));
+  sections.forEach((sec) => sec.classList.add('tuned'));
+  const tall = heads.map((h) => h.offsetHeight);
+  sections.forEach((sec) => sec.classList.remove('tuned'));
+  const specs = heads.map((h) => specOf(h));
+  // Spec tags (red-line annotations)
+  heads.forEach((h, k) => {
+    h.dataset.h = tall[k];
+    const spec = document.createElement('span');
+    spec.className = 'spec'; spec.setAttribute('aria-hidden', 'true'); spec.textContent = specs[k];
+    h.classList.add('has-spec'); h.appendChild(spec);
+  });
+  sections.forEach((sec) => {
     // Auto-layout snap (#13): cards start scattered.
     $$('.card', sec).forEach((c, k) => {
       const r = (n) => (Math.random() * 2 - 1) * n;
@@ -646,10 +652,11 @@ try {
     });
   });
   $$('.brand-name').forEach((el) => { el.innerHTML = `<span class="tx">${el.textContent}</span>`; });
-  function writeSpec(h, weight) {
+  function writeSpec(h, weight) { $('.spec', h).textContent = specOf(h, weight); }
+  function specOf(h, weight) {
     const cs = getComputedStyle(h);
     const fs = parseFloat(cs.fontSize);
-    $('.spec', h).textContent = `${h.tagName} · Chivo ${weight || cs.fontWeight} · ${Math.round(fs)}px / ${(parseFloat(cs.lineHeight) / fs || 1).toFixed(2)}`;
+    return `${h.tagName} · Chivo ${weight || cs.fontWeight} · ${Math.round(fs)}px / ${(parseFloat(cs.lineHeight) / fs || 1).toFixed(2)}`;
   }
 
   /* ======================= multiplayer cursors (#2) ======================= */
@@ -2475,12 +2482,17 @@ try {
     scrollTo({ top: y, behavior: 'smooth' });
   }
 
+  // the board and the coordinates only move while someone can see them: off screen they'd keep the phone busy for nothing
+  let seen = false;
+  new IntersectionObserver((es) => { seen = es[es.length - 1].isIntersecting; }, { rootMargin: '100px' }).observe(pin);
+
   // the next stop's coordinates keep scrambling: still locating
   const tbd = pin.querySelector('.jr-tbd');
   if (tbd) {
     const r = (n, d) => (Math.random() * n).toFixed(d).padStart(d + 3, '0');
     const scr = pin.querySelector('.jr-scr');
     setInterval(() => {
+      if (!seen) return;
       if (scr) scr.textContent = tbd.dataset.geo;
       if (html.classList.contains('calm') || matchMedia('(prefers-reduced-motion: reduce)').matches) { tbd.dataset.geo = '??.????°N ??.????°W'; return; }
       tbd.dataset.geo = `${r(90, 4)}°${Math.random() < .8 ? 'N' : 'S'} ${r(180, 4)}°${Math.random() < .6 ? 'W' : 'E'}`;
@@ -2511,6 +2523,7 @@ try {
     let step = 0;
     set('YOUR TEAM?');
     (function loop() {
+      if (!seen) { setTimeout(loop, 400); return; }
       if (!calmNow()) {
         const home = step % 3 === 2;
         flapTo(home ? 'YOUR TEAM?' : CITIES[(Math.random() * CITIES.length) | 0]);

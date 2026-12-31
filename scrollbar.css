@@ -17,3 +17,15 @@
   html { scrollbar-color: #ff8a65 #1b1d22; }
   html[data-theme="light"]:not([data-dark]) { scrollbar-color: #e8582c #e4e0d5; }
 }
+
+/* "Read this to me" arrives a moment after the page: this keeps its place, so nothing jumps (read.src.js swaps it in) */
+.ra-slot { display: flex; flex: none; box-sizing: border-box; width: 268px; max-width: 100%; height: 81px; margin: 18px 0 10px; }
+.cover .ra-slot { align-self: flex-start; margin-top: 14px; }
+@media print { .ra-slot { display: none; } }
+
+/* the marker colours for "Read this to me". They live here and not in read.css because adding a ::highlight rule
+   after the page has loaded makes the browser restyle every element on it */
+::highlight(ra-line) { background-color: #fff2ad; color: #121418; }
+::highlight(ra-word) { background-color: #ffe24d; color: #121418; }
+[data-theme="dark"] *::highlight(ra-line) { background-color: #4b431c; color: #fffdf6; } [data-theme="dark"] *::highlight(ra-word) { background-color: #ffe24d; color: #121418; }
+[data-theme="dark"] .letter *::highlight(ra-line) { background-color: #fff2ad; color: #121418; }

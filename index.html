@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-yw0C5SJBR4NyEAsAhri6Kk0gQnTLzdyRc4I3pGwu7Ec=' 'sha256-VZho1m8atwZmmvGZSF0UZAauFoTa8ex7SstVPeqBPTk=' 'sha256-Z4MHpY3QIxRufe/0CpioTk3RrY6wUpRb+t0lfXT27k0='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self' https://api.open-meteo.com https://api.web3forms.com; object-src 'none'; frame-src 'none'; base-uri 'self'; form-action 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-yw0C5SJBR4NyEAsAhri6Kk0gQnTLzdyRc4I3pGwu7Ec=' 'sha256-xUy/De5fmg1Lxgm2WivK04DFghikyfKHViW6jfF+cEE=' 'sha256-Z4MHpY3QIxRufe/0CpioTk3RrY6wUpRb+t0lfXT27k0='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self' https://api.open-meteo.com https://api.web3forms.com; object-src 'none'; frame-src 'none'; base-uri 'self'; form-action 'self'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <script src="consent.js?v=7"></script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -54,11 +54,11 @@
 <link rel="icon" href="assets/logo.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
 <link rel="preload" href="assets/fonts/chivo-f646831682.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="assets/fonts/shantell-sans-9abaad8d17.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="assets/fonts/caveat-18bea30720.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/shantell-sans-9abaad8d17.woff2" as="font" type="font/woff2" crossorigin fetchpriority="low">
+<link rel="preload" href="assets/fonts/caveat-18bea30720.woff2" as="font" type="font/woff2" crossorigin fetchpriority="low">
 <link href="assets/fonts/fonts-index.css" rel="stylesheet">
 <!-- build:css -->
-<link rel="stylesheet" href="site.css?v=89bcf751">
+<link rel="stylesheet" href="site.css?v=a104b427">
 <!-- /build:css -->
 <script>
   // English unless the visitor picked French (the EN / FR button, or a link ending in ?lang=fr).
@@ -76,6 +76,9 @@
     var h = document.documentElement, t = null, a = {};
     try { t = localStorage.getItem('hp-theme'); a = JSON.parse(localStorage.getItem('hp-a11y') || '{}') || {}; } catch (e) {}
     h.dataset.theme = t || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+    // only the letter is laid out first, so it shows sooner; intro.js opens the rest (not when headed for a spot further down)
+    var nav = (performance.getEntriesByType('navigation')[0] || {}).type;
+    if (!location.hash && (nav === 'navigate' || nav === 'prerender')) h.classList.add('fp');
     if (a.size && a.size !== 100) h.style.fontSize = a.size + '%';
     if (a.contrast) h.classList.add('a11y-contrast');
     if (a.font) h.classList.add('a11y-font');
@@ -1019,8 +1022,8 @@
   }
 </script>
 <!-- build:js -->
-<script src="site.js?v=eb635bf6" defer></script>
+<script src="site.js?v=965a4121" defer></script>
 <!-- /build:js -->
-<script src="read.js?v=a5ffad8c" data-page="home" defer></script>
+<script src="read.js?v=15df29d8" data-page="home" defer></script>
 </body>
 </html>

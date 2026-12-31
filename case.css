@@ -1064,3 +1064,7 @@ html.fr-wait body { visibility: hidden; }
 .fg-file { padding: 0 12px; }
 @media (max-width: 1100px) { .fg-file .dim, .fg-file .sep { display: none; } }
 @media (max-width: 820px) { .fg-file { padding: 0; } }
+
+/* While the page first opens only the top frames are laid out, so they appear sooner; the script at the end of the page
+   then opens the rest one by one (html.fp comes off) and starts the page's scripts. */
+html.fp .cs-canvas > .fr:nth-of-type(n+3):not(.laid) { content-visibility: auto; contain-intrinsic-size: auto 800px; }

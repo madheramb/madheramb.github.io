@@ -2,7 +2,7 @@
 <html lang="en" data-dark>
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-yw0C5SJBR4NyEAsAhri6Kk0gQnTLzdyRc4I3pGwu7Ec=' 'sha256-IU6RvOgAbwtsZsw91Y7FGj+M8hQXiIKuLOP1IZvs9PU=' 'sha256-diGrbtKxWe+NUF8hMjZNdrXxeZ+DKWfZV7rxzcRCe24='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self' https://api.open-meteo.com; object-src 'none'; frame-src 'none'; base-uri 'self'; form-action 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-yw0C5SJBR4NyEAsAhri6Kk0gQnTLzdyRc4I3pGwu7Ec=' 'sha256-riYi+V4i7xqqVspLL1/ULlp1+TQtFdQ9+HAuiWOB1hY=' 'sha256-IU6RvOgAbwtsZsw91Y7FGj+M8hQXiIKuLOP1IZvs9PU=' 'sha256-diGrbtKxWe+NUF8hMjZNdrXxeZ+DKWfZV7rxzcRCe24=' 'sha256-FjgvN6FAdwvVM5dUl9t53f3Sg2ZSke8N+EgcocUH+VI='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self' https://api.open-meteo.com; object-src 'none'; frame-src 'none'; base-uri 'self'; form-action 'self'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <script src="consent.js?v=7"></script>
 <script src="tools.js?v=d238ca12"></script>
@@ -34,12 +34,16 @@
   })();
 </script>
 <link href="assets/fonts/fonts-cyber.css" rel="stylesheet">
-<link rel="stylesheet" href="scrollbar.css?v=1f8aa0d9">
-<link rel="stylesheet" href="case.css?v=cd2a064e">
+<link rel="stylesheet" href="scrollbar.css?v=bac0956b">
+<link rel="stylesheet" href="case.css?v=e2e798c5">
 <link rel="stylesheet" href="cyber.css?v=6701560a">
 <link rel="stylesheet" href="cursor.css?v=1">
 <link rel="stylesheet" href="mini.css?v=30">
 <link rel="stylesheet" href="cyber-dark.css?v=4a69d01d" media="screen">
+<script>
+  // draw the top of the page first (case.css, html.fp); not when the visitor is headed for a spot further down
+  (function () { var n = (performance.getEntriesByType('navigation')[0] || {}).type; if (!location.hash && (n === 'navigate' || n === 'prerender')) document.documentElement.classList.add('fp'); })();
+</script>
 </head>
 <body class="cy">
 <a class="skip" href="#gate">Skip to the case study</a>
@@ -94,7 +98,7 @@
             <div><dt>Tool</dt><dd>Figma</dd></div>
             <div><dt>For</dt><dd>Project managers, site supervisors, contractors and consultants</dd></div>
           </dl>
-          <p class="gt-a"><a class="cy-btn" href="#problem">Enter the site ↓</a><span class="gt-r" data-read>⏱ — min read</span></p>
+          <p class="gt-a"><a class="cy-btn" href="#problem">Enter the site ↓</a><span class="gt-r" data-read>⏱ — min read</span></p><span class="ra-slot" aria-hidden="true"></span>
           <p class="gt-note">The rest of this page starts as a blueprint. Each sheet gets built as you reach it.</p>
         </div>
         <div class="pass-wrap">
@@ -411,11 +415,36 @@
     document.write('<script id="fr-js" src="fr-cyber.js?v=ba929a9b"><\/script>');
   }
 </script>
-<script src="case.js?v=0ff4d2ca" defer></script>
-<script src="cyber.js?v=3c4be5b9" defer></script>
 <script>window.MINI_PAGE = {"outfit": "cyber", "sel": ".cs-canvas > .fr", "lines": {"gate": "Pass <b>printed</b>? 🪪", "problem": "File the <b>mess</b> 🗂", "scope": "The <b>scope</b> of work", "crew": "Meet the <b>crew</b> 👷", "people": "Flip the <b>badges</b> ↻", "bids": "Open the <b>bids</b> ✉️", "screens": "The <b>site walk</b> ✨", "system": "Check the <b>materials</b>", "handover": "Scan out at the <b>gate</b> 🧾"}, "about": {"gate": "The site gate of the Cyberstruct case study. Print your visitor pass.", "problem": "The messy site office, filed into Cyberstruct.", "scope": "Seven goals and four business risks.", "crew": "Who the app is for, and what they asked for.", "people": "John runs the site, Sarah runs the projects.", "bids": "Fieldwire, Procore and PlanGrid, and the room they leave.", "screens": "Six of the seventeen final screens, pinned.", "system": "The design system, as a materials schedule.", "handover": "The exit gate: scan your pass for a receipt of your visit."}}</script>
-<script src="mini.js?v=41" defer></script>
-<script src="lang.js?v=96faf408" defer></script>
-<script src="read.js?v=a5ffad8c" data-page="cyber" defer></script>
+<script>
+  // once the top is on screen: lay out the other frames one by one, then start the page's scripts, in this order
+  (function () {
+    var h = document.documentElement, begun = false, files = ["case.js?v=0ff4d2ca", "cyber.js?v=3c4be5b9", "mini.js?v=41", "lang.js?v=96faf408", "read.js?v=15df29d8"];
+    files.forEach(function (f) { var l = document.createElement('link'); l.rel = 'preload'; l.as = 'script'; l.href = f; l.fetchPriority = 'low'; document.head.appendChild(l); });
+    function start() {
+      h.classList.remove('fp');
+      // frames already in view stay as they are: they don't slide in a second time
+      document.querySelectorAll('.cs-canvas > .fr').forEach(function (f) { f.classList.remove('laid'); if (h.dataset.fp && f.getBoundingClientRect().top < innerHeight * .9 && f.getBoundingClientRect().bottom > 0) f.classList.add('in'); });
+      files.forEach(function (f) { var s = document.createElement('script'); s.src = f; s.async = false; if (/^read/.test(f)) s.dataset.page = 'cyber'; document.body.appendChild(s); });
+      // a link to one section: the scripts add a little height above it, so line it up again, unless the visitor has already moved
+      var spot = null; try { spot = location.hash.length > 1 && document.getElementById(decodeURIComponent(location.hash.slice(1))); } catch (e) {}
+      if (spot) {
+        var moved = false; ['wheel', 'touchstart', 'keydown', 'pointerdown'].forEach(function (n) { addEventListener(n, function () { moved = true; }, { passive: true, once: true }); });
+        var line = function () { if (!moved) spot.scrollIntoView({ behavior: 'instant' }); };
+        document.body.lastElementChild.addEventListener('load', function () { line(); setTimeout(line, 500); setTimeout(line, 1500); });
+      }
+    }
+    function rest() {
+      if (begun) return; begun = true;
+      if (!h.classList.contains('fp')) return start();
+      h.dataset.fp = '1';
+      var L = [].slice.call(document.querySelectorAll('.cs-canvas > .fr:nth-of-type(n+3)'));
+      (function next() { var f = L.shift(); if (!f || document.hidden) return start(); f.classList.add('laid'); requestAnimationFrame(next); })();
+    }
+    if (document.hidden) return rest();
+    requestAnimationFrame(function () { requestAnimationFrame(rest); });
+    setTimeout(rest, 5000);   // whatever happens, the page starts
+  })();
+</script>
 </body>
 </html>
